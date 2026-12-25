@@ -18,6 +18,13 @@ Design checkpoint, December 25, 2026. This documents the next schema contract fo
 - [Photo identification and seed packet scanning](photo-scan-intake.md): separate local OCR, optional online plant identification, source-aware review and journal links.
 - [Machine-readable intake contract](photo-scan-intake-contract.v1.json): draft fields, consent, storage boundaries, candidate providers and acceptance tests.
 
+### Strict seed-packet scan schema (draft v1)
+
+- [Seed packet scan schema](seed-packet-scan.v1.schema.json): 24 typed field reviews, front/back/detail captures, OCR attempts, optional consented text lookup, candidate evidence, unknown/conflicting values and explicit save/link confirmation.
+- [Scan workflow and semantic validation contract](seed-packet-scan-contract.v1.json): state transitions, canonical mapping, foreign-key and evidence checks, duplicate handling, privacy and journal/archive requirements. Supersedes the illustrative seed-packet portion of the earlier intake draft; plant-photo recognition remains separate.
+- [Synthetic scan fixtures](seed-packet-scan.v1.fixtures.json): partial capture requiring review, unreadable packet, synthetic committed scenario. No real OCR, network lookup or saved garden data.
+- [Shape validator](validate-seed-packet-scan.py): standalone check using Python `jsonschema` with format checking. Run `python docs/schemas/validate-seed-packet-scan.py` in an environment with that package; no planner runtime dependency added. All three positive examples accepted and 14 malformed shape examples rejected locally. Semantic validation and iPhone tests remain unimplemented.
+
 ## Research model
 
 **SeedPacket** represents a physical lot, not a proven cultivar. A packet may reference a source garden, bed or collection log, and documented parent seed packets and maternal/pollen-parent planting instances. Open pollination remains open and unknown parentage remains unknown. Quantities retain both unit and basis; old untyped quantities are preserved without assuming they count seeds. Never discard the original packet or claim an offspring is genetically hardy based on a winter flower.

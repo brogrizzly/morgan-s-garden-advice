@@ -1,0 +1,2504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morgan:garden:seed-packet-scan:1",
+  "title": "Morgan Garden Planner — Seed Packet Scan and Review v1",
+  "description": "A staged capture/OCR/lookup/human-review evidence record. Independent of GardenDomain schema_version 2. No raw image bytes, API keys or browser location; references only. Proposed, not yet a runtime IndexedDB store.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "needs_review",
+        "ready_to_confirm",
+        "committed",
+        "cancelled"
+      ]
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capture"
+      },
+      "maxItems": 10,
+      "minItems": 1
+    },
+    "ocrAttempts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ocrAttempt"
+      },
+      "maxItems": 30
+    },
+    "lookupConsent": {
+      "$ref": "#/$defs/consent"
+    },
+    "lookupAttempts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lookupAttempt"
+      },
+      "maxItems": 30
+    },
+    "productMatches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/productMatch"
+      },
+      "maxItems": 30
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "$ref": "#/$defs/vendorReview"
+        },
+        "commonName": {
+          "$ref": "#/$defs/commonNameReview"
+        },
+        "scientificName": {
+          "$ref": "#/$defs/scientificNameReview"
+        },
+        "cultivar": {
+          "$ref": "#/$defs/cultivarReview"
+        },
+        "lotCode": {
+          "$ref": "#/$defs/lotCodeReview"
+        },
+        "productIdentifier": {
+          "$ref": "#/$defs/productIdentifierReview"
+        },
+        "barcode": {
+          "$ref": "#/$defs/barcodeReview"
+        },
+        "packYear": {
+          "$ref": "#/$defs/packYearReview"
+        },
+        "sellByDate": {
+          "$ref": "#/$defs/sellByDateReview"
+        },
+        "printedGerminationTestDate": {
+          "$ref": "#/$defs/printedGerminationTestDateReview"
+        },
+        "printedGerminationPercent": {
+          "$ref": "#/$defs/printedGerminationPercentReview"
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantityReview"
+        },
+        "sowDepthCm": {
+          "$ref": "#/$defs/sowDepthCmReview"
+        },
+        "withinRowSpacingCm": {
+          "$ref": "#/$defs/withinRowSpacingCmReview"
+        },
+        "betweenRowSpacingCm": {
+          "$ref": "#/$defs/betweenRowSpacingCmReview"
+        },
+        "germinationDays": {
+          "$ref": "#/$defs/germinationDaysReview"
+        },
+        "germinationTemperatureC": {
+          "$ref": "#/$defs/germinationTemperatureCReview"
+        },
+        "maturityDays": {
+          "$ref": "#/$defs/maturityDaysReview"
+        },
+        "lightInstructions": {
+          "$ref": "#/$defs/lightInstructionsReview"
+        },
+        "sowingWindowText": {
+          "$ref": "#/$defs/sowingWindowTextReview"
+        },
+        "hardinessZoneText": {
+          "$ref": "#/$defs/hardinessZoneTextReview"
+        },
+        "seedTreatmentText": {
+          "$ref": "#/$defs/seedTreatmentTextReview"
+        },
+        "labelWarningText": {
+          "$ref": "#/$defs/labelWarningTextReview"
+        },
+        "growingInstructionsText": {
+          "$ref": "#/$defs/growingInstructionsTextReview"
+        }
+      },
+      "required": [
+        "vendor",
+        "commonName",
+        "scientificName",
+        "cultivar",
+        "lotCode",
+        "productIdentifier",
+        "barcode",
+        "packYear",
+        "sellByDate",
+        "printedGerminationTestDate",
+        "printedGerminationPercent",
+        "quantity",
+        "sowDepthCm",
+        "withinRowSpacingCm",
+        "betweenRowSpacingCm",
+        "germinationDays",
+        "germinationTemperatureC",
+        "maturityDays",
+        "lightInstructions",
+        "sowingWindowText",
+        "hardinessZoneText",
+        "seedTreatmentText",
+        "labelWarningText",
+        "growingInstructionsText"
+      ]
+    },
+    "confirmation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/confirmation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/commit"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "createdAt",
+    "updatedAt",
+    "status",
+    "captures",
+    "ocrAttempts",
+    "lookupConsent",
+    "lookupAttempts",
+    "productMatches",
+    "fields",
+    "confirmation",
+    "commit"
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scale": {
+          "enum": [
+            "0_to_1",
+            "0_to_100"
+          ]
+        },
+        "metric": {
+          "type": "string",
+          "maxLength": 150,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value",
+        "scale",
+        "metric"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "scale"
+            ],
+            "properties": {
+              "scale": {
+                "const": "0_to_1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scale"
+            ],
+            "properties": {
+              "scale": {
+                "const": "0_to_100"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "packet_ocr",
+            "packet_manual_read",
+            "vendor_lookup",
+            "taxonomy_lookup",
+            "extension_context",
+            "human_entry"
+          ]
+        },
+        "captureId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ocrAttemptId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rawText": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 10000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceTitle": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrievedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "captureId",
+        "ocrAttemptId",
+        "rawText",
+        "sourceUrl",
+        "sourceTitle",
+        "retrievedAt",
+        "confidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "packet_ocr",
+                  "packet_manual_read"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "captureId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "rawText": {
+                "type": "string",
+                "maxLength": 10000,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "packet_ocr"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ocrAttemptId": {
+                "$ref": "#/$defs/uuid"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "vendor_lookup",
+                  "taxonomy_lookup",
+                  "extension_context"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceUrl": {
+                "$ref": "#/$defs/url"
+              },
+              "retrievedAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "sourceTitle": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "packet_manual_read",
+                  "human_entry"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "side": {
+          "enum": [
+            "front",
+            "back",
+            "barcode",
+            "lot_stamp",
+            "other"
+          ]
+        },
+        "journalPhotoId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capturedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fileName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualityIssues": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "glare",
+              "blur",
+              "cropped",
+              "low_contrast",
+              "illegible",
+              "other"
+            ]
+          },
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "journalPhotoId",
+        "capturedAt",
+        "fileName",
+        "sha256",
+        "qualityIssues"
+      ]
+    },
+    "ocrAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "captureId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "engine": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "engineVersion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 30,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attemptedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "status": {
+          "enum": [
+            "readable",
+            "partial",
+            "unreadable",
+            "error",
+            "cancelled"
+          ]
+        },
+        "rawText": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 20000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "captureId",
+        "engine",
+        "engineVersion",
+        "language",
+        "attemptedAt",
+        "status",
+        "rawText",
+        "confidence",
+        "errorCode"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "readable",
+                  "partial"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rawText": {
+                "type": "string",
+                "maxLength": 20000,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "error",
+                  "cancelled",
+                  "unreadable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "labelDate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "year"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[0-9]{4}$"
+            }
+          },
+          "required": [
+            "precision",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "month"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            }
+          },
+          "required": [
+            "precision",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "day"
+            },
+            "value": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "precision",
+            "value"
+          ]
+        }
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "seeds",
+            "g",
+            "packets"
+          ]
+        },
+        "qualifier": {
+          "enum": [
+            "printed_exact",
+            "printed_approximate",
+            "unspecified"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "qualifier"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "seeds"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "packets"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cmRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "cm"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "unit"
+      ]
+    },
+    "dayRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "days"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "unit"
+      ]
+    },
+    "temperatureRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": -273.15
+        },
+        "max": {
+          "type": "number",
+          "minimum": -273.15
+        },
+        "unit": {
+          "const": "degC"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "unit"
+      ]
+    },
+    "maturityRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "days"
+        },
+        "basis": {
+          "enum": [
+            "from_seed",
+            "from_transplant",
+            "unspecified"
+          ]
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "unit",
+        "basis"
+      ]
+    },
+    "identCode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "gtin",
+            "sku",
+            "other"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "code"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "gtin"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^(?:[0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14})$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "candidateBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "value": {},
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "provenance"
+      ]
+    },
+    "fieldReviewBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "unreviewed",
+            "proposed",
+            "confirmed",
+            "unknown",
+            "rejected"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidateBase"
+          },
+          "maxItems": 20
+        },
+        "selectedCandidateId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknownReason": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_printed",
+                "unreadable",
+                "conflicting",
+                "lookup_unavailable",
+                "not_applicable",
+                "not_known"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "candidates",
+        "selectedCandidateId",
+        "unknownReason",
+        "reviewedAt"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "minItems": 1
+              },
+              "selectedCandidateId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "unknownReason": {
+                "type": "null"
+              },
+              "reviewedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "selectedCandidateId": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unknownReason": {
+                "enum": [
+                  "not_printed",
+                  "unreadable",
+                  "conflicting",
+                  "lookup_unavailable",
+                  "not_applicable",
+                  "not_known"
+                ]
+              },
+              "reviewedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknownReason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "proposed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "minItems": 1
+              },
+              "reviewedAt": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reviewedAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "candidates": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "unreviewed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "maxItems": 0
+              },
+              "reviewedAt": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "vendorReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "commonNameReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scientificNameReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cultivarReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lotCodeReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "productIdentifierReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/identCode"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "barcodeReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/identCode"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "packYearReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1900,
+                    "maximum": 9999
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sellByDateReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/labelDate"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "printedGerminationTestDateReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/labelDate"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "printedGerminationPercentReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quantityReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/quantity"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sowDepthCmReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/cmRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "withinRowSpacingCmReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/cmRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "betweenRowSpacingCmReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/cmRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "germinationDaysReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/dayRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "germinationTemperatureCReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/temperatureRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "maturityDaysReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/maturityRange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lightInstructionsReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sowingWindowTextReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hardinessZoneTextReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "seedTreatmentTextReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "labelWarningTextReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "growingInstructionsTextReview": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/fieldReviewBase"
+        },
+        {
+          "properties": {
+            "candidates": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 5000,
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lookupAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "local_catalog",
+            "manual_external_reference",
+            "consented_text_lookup"
+          ]
+        },
+        "queriedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "identifiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vendor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "commonName": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scientificName": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cultivar": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "productCode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gtin": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14})$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "vendor",
+            "commonName",
+            "scientificName",
+            "cultivar",
+            "productCode",
+            "gtin"
+          ]
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "ambiguous",
+            "no_match",
+            "unavailable",
+            "error"
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "mode",
+        "queriedAt",
+        "identifiers",
+        "status",
+        "sourceUrl"
+      ]
+    },
+    "productMatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "lookupAttemptId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "productName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cultivar": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "productIdentifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identCode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/url"
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "grade": {
+          "enum": [
+            "exact",
+            "probable",
+            "ambiguous",
+            "conflicting"
+          ]
+        },
+        "matchingFields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vendor",
+              "commonName",
+              "scientificName",
+              "cultivar",
+              "productIdentifier",
+              "barcode",
+              "lotCode"
+            ]
+          },
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "conflictingFields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vendor",
+              "commonName",
+              "scientificName",
+              "cultivar",
+              "productIdentifier",
+              "barcode",
+              "lotCode"
+            ]
+          },
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "lookupAttemptId",
+        "vendor",
+        "productName",
+        "cultivar",
+        "productIdentifier",
+        "sourceUrl",
+        "retrievedAt",
+        "grade",
+        "matchingFields",
+        "conflictingFields",
+        "notes"
+      ]
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "not_requested",
+            "declined",
+            "granted"
+          ]
+        },
+        "scope": {
+          "const": "nonpersonal_text_identifiers_only"
+        },
+        "confirmedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "scope",
+        "confirmedAt",
+        "provider"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "granted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confirmedAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "provider": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "confirmedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "speciesResolution": {
+          "enum": [
+            "existing_species",
+            "create_user_defined"
+          ]
+        },
+        "speciesId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "speciesLabel": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "packetAction": {
+          "enum": [
+            "create_packet",
+            "link_existing_packet"
+          ]
+        },
+        "existingSeedPacketId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selectedProductMatchId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "confirmedAt",
+        "speciesResolution",
+        "speciesId",
+        "speciesLabel",
+        "packetAction",
+        "existingSeedPacketId",
+        "selectedProductMatchId"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "packetAction"
+            ],
+            "properties": {
+              "packetAction": {
+                "const": "link_existing_packet"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "existingSeedPacketId": {
+                "$ref": "#/$defs/uuid"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "existingSeedPacketId": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "committedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "seedPacketId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "fieldLogId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "journalPhotoIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uuid"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "committedAt",
+        "seedPacketId",
+        "fieldLogId",
+        "journalPhotoIds"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ready_to_confirm",
+              "committed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confirmation": {
+            "$ref": "#/$defs/confirmation"
+          },
+          "fields": {
+            "properties": {
+              "vendor": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "commonName": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "scientificName": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "cultivar": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "lotCode": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "productIdentifier": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "barcode": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "packYear": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "sellByDate": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "printedGerminationTestDate": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "printedGerminationPercent": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "quantity": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "sowDepthCm": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "withinRowSpacingCm": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "betweenRowSpacingCm": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "germinationDays": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "germinationTemperatureC": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "maturityDays": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "lightInstructions": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "sowingWindowText": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "hardinessZoneText": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "seedTreatmentText": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "labelWarningText": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              },
+              "growingInstructionsText": {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "confirmed",
+                      "unknown",
+                      "rejected"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "confirmation": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "committed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "commit": {
+            "$ref": "#/$defs/commit"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "commit": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lookupAttempts": {
+            "contains": {
+              "properties": {
+                "mode": {
+                  "const": "consented_text_lookup"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lookupConsent": {
+            "properties": {
+              "state": {
+                "const": "granted"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

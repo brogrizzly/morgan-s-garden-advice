@@ -1,0 +1,809 @@
+{
+  "description": "All records are synthetic demo fixtures; no real user seed packet, OCR run, provider lookup, or committed data.",
+  "needsReview": {
+    "schema_version": 1,
+    "id": "10000000-0000-4000-8000-000000000001",
+    "createdAt": "2026-12-25T09:00:00-08:00",
+    "updatedAt": "2026-12-25T09:00:00-08:00",
+    "status": "needs_review",
+    "captures": [
+      {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "side": "front",
+        "journalPhotoId": null,
+        "capturedAt": null,
+        "fileName": "synthetic-front.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "glare"
+        ]
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "side": "back",
+        "journalPhotoId": null,
+        "capturedAt": null,
+        "fileName": "synthetic-back.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "blur"
+        ]
+      }
+    ],
+    "ocrAttempts": [
+      {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "captureId": "10000000-0000-4000-8000-000000000002",
+        "engine": "SYNTHETIC_FIXTURE",
+        "engineVersion": null,
+        "language": "eng",
+        "attemptedAt": "2026-12-25T09:00:00-08:00",
+        "status": "partial",
+        "rawText": "DEMO SEEDS • Calendula • 50 seeds • 2026",
+        "confidence": null,
+        "errorCode": null
+      }
+    ],
+    "lookupConsent": {
+      "state": "not_requested",
+      "scope": "nonpersonal_text_identifiers_only",
+      "confirmedAt": null,
+      "provider": null
+    },
+    "lookupAttempts": [],
+    "productMatches": [],
+    "fields": {
+      "vendor": {
+        "state": "proposed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000005",
+            "value": "DEMO SEEDS",
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "DEMO SEEDS",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "commonName": {
+        "state": "confirmed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000006",
+            "value": "Calendula",
+            "provenance": {
+              "origin": "packet_manual_read",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": null,
+              "rawText": "Calendula",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": "10000000-0000-4000-8000-000000000006",
+        "unknownReason": null,
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "scientificName": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "cultivar": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "lotCode": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "productIdentifier": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "barcode": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "packYear": {
+        "state": "proposed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000008",
+            "value": 2026,
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "2026",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "sellByDate": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "printedGerminationTestDate": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "printedGerminationPercent": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "quantity": {
+        "state": "proposed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000007",
+            "value": {
+              "value": 50,
+              "unit": "seeds",
+              "qualifier": "unspecified"
+            },
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "50 seeds",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "sowDepthCm": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "withinRowSpacingCm": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "betweenRowSpacingCm": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "germinationDays": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "germinationTemperatureC": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "maturityDays": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "lightInstructions": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "sowingWindowText": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "hardinessZoneText": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "seedTreatmentText": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "labelWarningText": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      },
+      "growingInstructionsText": {
+        "state": "unreviewed",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": null,
+        "reviewedAt": null
+      }
+    },
+    "confirmation": null,
+    "commit": null
+  },
+  "unreadablePacket": {
+    "schema_version": 1,
+    "id": "10000000-0000-4000-8000-000000000020",
+    "createdAt": "2026-12-25T09:00:00-08:00",
+    "updatedAt": "2026-12-25T09:00:00-08:00",
+    "status": "needs_review",
+    "captures": [
+      {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "side": "front",
+        "journalPhotoId": null,
+        "capturedAt": null,
+        "fileName": "synthetic-front.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "illegible"
+        ]
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "side": "back",
+        "journalPhotoId": null,
+        "capturedAt": null,
+        "fileName": "synthetic-back.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "blur"
+        ]
+      }
+    ],
+    "ocrAttempts": [],
+    "lookupConsent": {
+      "state": "not_requested",
+      "scope": "nonpersonal_text_identifiers_only",
+      "confirmedAt": null,
+      "provider": null
+    },
+    "lookupAttempts": [],
+    "productMatches": [],
+    "fields": {
+      "vendor": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "commonName": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "scientificName": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "cultivar": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "lotCode": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "productIdentifier": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "barcode": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "packYear": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sellByDate": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "printedGerminationTestDate": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "printedGerminationPercent": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "quantity": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sowDepthCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "withinRowSpacingCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "betweenRowSpacingCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "germinationDays": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "germinationTemperatureC": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "maturityDays": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "lightInstructions": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sowingWindowText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "hardinessZoneText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "seedTreatmentText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "labelWarningText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "growingInstructionsText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      }
+    },
+    "confirmation": null,
+    "commit": null
+  },
+  "syntheticCommitted": {
+    "schema_version": 1,
+    "id": "10000000-0000-4000-8000-000000000001",
+    "createdAt": "2026-12-25T09:00:00-08:00",
+    "updatedAt": "2026-12-25T09:00:00-08:00",
+    "status": "committed",
+    "captures": [
+      {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "side": "front",
+        "journalPhotoId": "10000000-0000-4000-8000-000000000021",
+        "capturedAt": null,
+        "fileName": "synthetic-front.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "glare"
+        ]
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "side": "back",
+        "journalPhotoId": "10000000-0000-4000-8000-000000000022",
+        "capturedAt": null,
+        "fileName": "synthetic-back.jpg",
+        "sha256": null,
+        "qualityIssues": [
+          "blur"
+        ]
+      }
+    ],
+    "ocrAttempts": [
+      {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "captureId": "10000000-0000-4000-8000-000000000002",
+        "engine": "SYNTHETIC_FIXTURE",
+        "engineVersion": null,
+        "language": "eng",
+        "attemptedAt": "2026-12-25T09:00:00-08:00",
+        "status": "partial",
+        "rawText": "DEMO SEEDS • Calendula • 50 seeds • 2026",
+        "confidence": null,
+        "errorCode": null
+      }
+    ],
+    "lookupConsent": {
+      "state": "not_requested",
+      "scope": "nonpersonal_text_identifiers_only",
+      "confirmedAt": null,
+      "provider": null
+    },
+    "lookupAttempts": [],
+    "productMatches": [],
+    "fields": {
+      "vendor": {
+        "state": "confirmed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000005",
+            "value": "DEMO SEEDS",
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "DEMO SEEDS",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": "10000000-0000-4000-8000-000000000005",
+        "unknownReason": null,
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "commonName": {
+        "state": "confirmed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000006",
+            "value": "Calendula",
+            "provenance": {
+              "origin": "packet_manual_read",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": null,
+              "rawText": "Calendula",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": "10000000-0000-4000-8000-000000000006",
+        "unknownReason": null,
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "scientificName": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "cultivar": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "unreadable",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "lotCode": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "productIdentifier": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "barcode": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "packYear": {
+        "state": "confirmed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000008",
+            "value": 2026,
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "2026",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": "10000000-0000-4000-8000-000000000008",
+        "unknownReason": null,
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sellByDate": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "printedGerminationTestDate": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "printedGerminationPercent": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "quantity": {
+        "state": "confirmed",
+        "candidates": [
+          {
+            "id": "10000000-0000-4000-8000-000000000007",
+            "value": {
+              "value": 50,
+              "unit": "seeds",
+              "qualifier": "unspecified"
+            },
+            "provenance": {
+              "origin": "packet_ocr",
+              "captureId": "10000000-0000-4000-8000-000000000002",
+              "ocrAttemptId": "10000000-0000-4000-8000-000000000004",
+              "rawText": "50 seeds",
+              "sourceUrl": null,
+              "sourceTitle": null,
+              "retrievedAt": null,
+              "confidence": null
+            }
+          }
+        ],
+        "selectedCandidateId": "10000000-0000-4000-8000-000000000007",
+        "unknownReason": null,
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sowDepthCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "withinRowSpacingCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "betweenRowSpacingCm": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "germinationDays": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "germinationTemperatureC": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "maturityDays": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "lightInstructions": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "sowingWindowText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "hardinessZoneText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "seedTreatmentText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "labelWarningText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      },
+      "growingInstructionsText": {
+        "state": "unknown",
+        "candidates": [],
+        "selectedCandidateId": null,
+        "unknownReason": "not_known",
+        "reviewedAt": "2026-12-25T09:00:00-08:00"
+      }
+    },
+    "confirmation": {
+      "confirmedAt": "2026-12-25T09:00:00-08:00",
+      "speciesResolution": "existing_species",
+      "speciesId": "10000000-0000-4000-8000-000000000023",
+      "speciesLabel": "Calendula (user confirmed; synthetic)",
+      "packetAction": "create_packet",
+      "existingSeedPacketId": null,
+      "selectedProductMatchId": null
+    },
+    "commit": {
+      "committedAt": "2026-12-25T09:00:00-08:00",
+      "seedPacketId": "10000000-0000-4000-8000-000000000024",
+      "fieldLogId": "10000000-0000-4000-8000-000000000025",
+      "journalPhotoIds": [
+        "10000000-0000-4000-8000-000000000021",
+        "10000000-0000-4000-8000-000000000022"
+      ]
+    }
+  }
+}

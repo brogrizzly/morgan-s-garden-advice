@@ -1,0 +1,61 @@
+{
+  "contractVersion": 1,
+  "status": "proposed_not_runtime_implemented",
+  "schema": "seed-packet-scan.v1.schema.json",
+  "fixtures": "seed-packet-scan.v1.fixtures.json",
+  "scope": "One staged scan of one physical seed packet; never a proof of botanical identity, genetic lineage or current stock.",
+  "workflow": {
+    "draft": "Capture at least one image; front, back, barcode, lot stamp and other detail images are separately labeled. Capture IDs identify temporary local media until the journal commits.",
+    "needs_review": "Local OCR and optional product/name lookup produce typed candidates. Gardener may correct, reject or mark fields unknown. Unidentified packets can remain here; no species ID or canonical packet is required.",
+    "ready_to_confirm": "Gardener has reviewed all fields, chosen or explicitly created a user-defined species identity and selected create or link-existing. Display final review and require a separate explicit authorization to write.",
+    "committed": "Atomically persist confirmed canonical seed record or existing link, dated field log, photo records, and durable scan evidence; all reference IDs must resolve.",
+    "cancelled": "No canonical writes. Remove temporary media according to the local draft cleanup policy.",
+    "transitions": [
+      "draft -> needs_review | cancelled",
+      "needs_review -> draft | ready_to_confirm | cancelled",
+      "ready_to_confirm -> needs_review | committed | cancelled",
+      "committed is terminal; corrections create a linked revision/scan, never silently replace evidence",
+      "cancelled is terminal"
+    ]
+  },
+  "canonicalMapping": {
+    "speciesId": "confirmation.speciesId; existing species must resolve to the catalog. Explicit user-defined creation may use an explicitly unidentified label, marked user-defined and unverified; never auto-create a guessed taxon.",
+    "vendor": "confirmed fields.vendor candidate value or null",
+    "cultivar": "confirmed fields.cultivar candidate value or null",
+    "lotCode": "confirmed fields.lotCode candidate value or null",
+    "packYear": "confirmed fields.packYear candidate value or null",
+    "quantity": "Retain package claim separately in scan evidence. Populate estimatedQuantity and quantityUnit only if gardener explicitly confirms it as their current estimate; set quantityBasis estimated, not counted or weighed. Otherwise null and unknown. Actual count/weighing is a separate inventory event.",
+    "germinationOverride": "Never set from printedGerminationPercent. A packet claim is not a current germination measurement or planning override.",
+    "allOtherLabelFields": "Preserve scan evidence, original units/text and candidate sources; do not add arbitrary fields to strict SeedPacket v2, rewrite common species defaults, infer provenance, acquiredOn, harvestedOn, lineage, generation, treatment safety or climate suitability.",
+    "existingPacket": "If packetAction is link_existing_packet, retain the existing canonical record unchanged; do not create inventory or silently merge fields. Any user-directed edit is a separately validated operation.",
+    "journal": "Proposed field log and photo metadata link by stable IDs; display evidence alongside a dated entry and in the unified gallery. A later schema revision must define the durable scan store or equivalent linked record, photo links, and export/import. Do not write unsupported fields to the current runtime."
+  },
+  "semanticValidationBeforeCommit": [
+    "Unique IDs within each entity array and within candidates; selectedCandidateId exists in its own candidates and has the exact field type.",
+    "All capture, OCR, lookup and product-match references resolve within this scan; OCR candidate references its actual source capture and OCR attempt; a selectedProductMatchId resolves to an explicitly reviewed candidate.",
+    "Each normalized range min <= max; retain raw text and original units; validate dates, GTIN check digit and timestamps; never strip leading zeros from identifiers.",
+    "Exact product match requires corroborating identifying label evidence, source URL and no conflicts; shared common name alone is not an exact match; taxonomic names do not establish cultivar or lot.",
+    "Only accepted provider-supplied scores are recorded with scale and metric; score is not calibrated certainty. No score invented for manual entry.",
+    "No silent network access: this v1 scan has at most one explicitly authorized network lookup provider. Consent predates each request, provider matches the consent record, and the user can stop future requests without deleting past evidence. No requests after withdrawal; preserve historical consent on an already-executed scan, require fresh consent for another session.",
+    "Limit egress to selected vendor/name/product identifiers. Never send the image, unfiltered OCR text, lot stamp if unnecessarily identifying, EXIF, exact GPS, contact info, API keys or local paths. Treat raw OCR and provider responses as inert untrusted data; display safely.",
+    "All settled fields have completed review before canonical write. Unknown or rejected values map to null/default-unknown, never guesses or empty-string facts.",
+    "The user confirms the exact existing species or explicit user-defined identity and packet action. Recheck ID availability, foreign keys and expected record revisions in the write transaction.",
+    "Successful commit references the persisted seed packet, field log and every accepted journal photo; verify capture/photo ownership and media hash where known; retained scan evidence is part of the transaction. No duplicate bytes just to display photos in multiple views.",
+    "Check timestamp order and semantic consistency. Idempotent commit by scan ID; rescan of similar vendor/cultivar/lot suggests a possible duplicate only, never auto-merges or increments inventory.",
+    "No automatic truth upgrade: label and manufacturer claims are commercial source evidence, not extension-verified or botanical literature. Goat safety stays unknown unless separately supported and reviewed."
+  ],
+  "storageAndExport": {
+    "draft": "Proposed private local review queue with explicit discard/export behavior and storage-limit reminders; no write to SeedPacket merely from OCR. Temporary blobs must be bounded and referenced, not embedded in JSON.",
+    "durable": "Proposed separate scan evidence persistence; requires domain/archive version dispatch, validated migration, deterministic import/export with media manifest and an atomic transaction. Independent schema_version 1 does not mean GardenDomain v1 can already import a scan.",
+    "media": "Use bounded shared journal ingest pipeline; retain original or clearly labeled derivative according to user choice. Keep photo binary outside JSON; preserve lossless metadata including missing-media indicator in data-only backup.",
+    "accessibility": "Large camera and review controls, high contrast, readable field text, no required drag or precise touch, and fully manual fallback. Confirm unknowns without forcing speculation."
+  },
+  "acceptance": [
+    "Readable, partial, illegible, glare, cropping and conflicting front/back labels",
+    "Unknown product and no cultivar, no barcode, zero/invalid quantity, partial dates, F1/variety text, ambiguous product match and incorrect GTIN",
+    "No-network manual flow; cached offline OCR after first-use assets; optional consented text lookup and graceful failure",
+    "No canonical writes on draft/cancel, transaction rollback on missing references, duplicate idempotency",
+    "Seed/journal projection and data-only/full-media round-trip plus legacy archive compatibility",
+    "Physical iPhone Safari and installed PWA memory, accuracy, offline behavior and storage persistence tests before release"
+  ]
+}
