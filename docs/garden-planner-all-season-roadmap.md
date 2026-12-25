@@ -72,6 +72,10 @@ Reuse the existing journal and scan specs. A selected bed/planting plus date/tim
 
 For date D, filter episodes intersecting D using the appropriate planned or actual view. Run the existing canonical centimeter spatial engine only against contemporaneous relevant episodes. Definite spatial and temporal overlap can flag a conflict; uncertain dates yield possible overlap. Gardeners can intentionally interplant, acknowledge a conflict, and record reasons without automatic plant movement. Treat mature spread as a range with source. Directional shade requires geographic orientation, obstacle/plant height, seasonal sun-angle method and uncertainty; it is not determined by screen orientation alone. Path reach, watering zones and soil/wind context are future inputs, not extant behavior.
 
+## Hydrology and soil agronomy foundation
+
+See [Hydrology and soil agronomy foundations](garden-planner-hydrology-soil-agronomy.md) for water balance, soil physical/chemical/biological properties, manual observations, unit-safe calculations, NASA context, and staged validation. Start with field measurements, not automatic irrigation.
+
 ## Local data as evidence
 
 Optional profile: regional context, drainage, observed first/last frost, summer heat, marine fog, wind/salt exposure and irrigation. Preserve separate evidence such as soil temperature, germination counts, bloom dates, actual rain and NASA POWER gridded meteorology/solar snapshots. A grid estimate is regional context, not a measurement at the exact bed; retain dataset/parameter, spatial representation, chosen location, units, retrieval time, source, observation period, missingness and status. Never require exact device location or send it automatically. Allow gardeners to select a coarse reference location and/or record local conditions manually. If NASA retrieval is unavailable or delayed, retain pending/missing status, never invent values.
