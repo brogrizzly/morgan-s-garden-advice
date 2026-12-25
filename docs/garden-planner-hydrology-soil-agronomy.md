@@ -1,6 +1,6 @@
 # Hydrology and soil agronomy foundations
 
-Morgan Garden Planner — design checkpoint, 2026-12-25. Complement the all-season roadmap and proposed journal/seed schemas. Basics first: a simple, private field notebook and dimensional calculator; model-based recommendations only after data quality, migration and device testing. These are candidate capabilities, not shipped runtime ones.
+RootDown — design checkpoint, 2026-12-25. Complement the all-season roadmap and proposed journal/seed schemas. Basics first: a simple, private field notebook and dimensional calculator; model-based recommendations only after data quality, migration and device testing. These are candidate capabilities, not shipped runtime ones.
 
 ## 1. Physical system
 

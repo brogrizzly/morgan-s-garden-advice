@@ -102,7 +102,7 @@ export function useGardenPlannerPwa(sunlightMode: boolean): GardenPlannerPwaStat
     const choice = await promptEvent.userChoice;
     setPromptEvent(null);
     setCanInstall(false);
-    setMessage(choice.outcome === 'accepted' ? 'Garden Planner installation started.' : 'Installation was not completed.');
+    setMessage(choice.outcome === 'accepted' ? 'RootDown installation started.' : 'Installation was not completed.');
   };
 
   return { isOnline, isReady, isSupported, canInstall, message, install };

@@ -96,7 +96,7 @@ function App() {
           <a href="#how-this-works">How This Works</a>
           <a href="#services">Services</a>
           <a href="#garden-pictures">Garden Pictures</a>
-          <a href="./garden-planner/">Garden Planner</a>
+          <a href="./garden-planner/">RootDown</a>
           <a href="#influences">Influences</a>
           <a href="#boundaries">Boundaries</a>
           <a href="#contact">Contact</a>

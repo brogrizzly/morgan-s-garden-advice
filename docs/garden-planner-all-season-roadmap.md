@@ -1,6 +1,6 @@
-# Morgan Garden Planner — all-season product roadmap
+# RootDown — all-season garden planner roadmap
 
-Design checkpoint: 2026-12-25. This is a proposed build order, not a claim of measured retention or delivered features. The Phase 1 GitHub port is separate from this design. Preserve its deterministic centimeter geometry, stable record IDs, private offline model and nondestructive resize behavior.
+Design checkpoint: 2026-12-25. RootDown is the public product name; existing route, database and archive identifiers remain stable. This is a proposed build order, not a claim of measured retention or delivered features. The Phase 1 GitHub port is separate from this design. Preserve its deterministic centimeter geometry, stable record IDs, private offline model and nondestructive resize behavior.
 
 ## Product direction
 

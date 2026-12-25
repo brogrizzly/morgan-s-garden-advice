@@ -467,7 +467,7 @@ function GardenPlannerPage() {
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
-      anchor.href = url; anchor.download = 'morgan-garden-planner.json'; anchor.click();
+      anchor.href = url; anchor.download = 'rootdown.json'; anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       announce('Validated garden archive downloaded to this device.');
     } catch (error) { announce(error instanceof Error ? error.message : 'The garden data could not be exported.'); }
@@ -483,7 +483,7 @@ function GardenPlannerPage() {
       setImportError('');
       announce(`Import complete. ${result.totalAdded} records added; ${result.totalSkipped} identical records skipped.`);
     } catch (error) {
-      setImportError(error instanceof Error ? error.message : 'This file could not be validated as a Morgan Garden Planner archive.');
+      setImportError(error instanceof Error ? error.message : 'This file could not be validated as a RootDown garden planner archive.');
     } finally { event.target.value = ''; }
   };
   const updateDimensions = () => {
@@ -547,7 +547,7 @@ function GardenPlannerPage() {
 
   return <div className={`page garden-planner-page ${sunlight ? 'gp-sunlight' : ''}`}>
     <header className="gp-masthead">
-      <div className="gp-kicker"><span className="gp-mark">FIELD / 01</span><span>MORGAN GARDEN PLANNER</span><span>SOFTWARE · SEEDS · SYSTEMS</span></div>
+      <div className="gp-kicker"><span className="gp-mark">FIELD / 01</span><span>RootDown</span><span>SOFTWARE · SEEDS · SYSTEMS</span></div>
       <div className="gp-title-row"><div><h1>Make room<br/><em>for growing.</em></h1><p>A private field notebook for bed dimensions, spacing, and the plants you choose to place.</p></div>
         <aside className="gp-intro-note"><span>FREE / LOCAL / PRIVATE</span><p>Your garden stays on this device. No account, server, ads, telemetry, or AI. Export a JSON backup regularly; plans do not sync between devices or browsers.</p></aside></div>
     </header>
@@ -556,17 +556,17 @@ function GardenPlannerPage() {
       <div className="gp-actions">
         <button className="gp-button gp-quiet" type="button" onClick={() => void planner.undo().then((ok) => announce(ok ? 'Last saved change undone.' : 'There is no saved change to undo.'))} disabled={!planner.undoAvailable || planner.isSaving} aria-label="Undo last saved change"><Undo2 size={17}/> Undo</button>
         <button className="gp-button gp-quiet" type="button" onClick={() => setSunlight((value) => !value)} aria-pressed={sunlight} aria-label={sunlight ? 'Turn outdoor sunlight view off' : 'Turn outdoor sunlight view on'}>{sunlight ? <Moon size={17}/> : <Sun size={17}/>} {sunlight ? 'Screen view' : 'Sunlight view'}</button>
-         <button className="gp-button gp-quiet gp-install" type="button" onClick={() => void pwa.install()} disabled={!pwa.isSupported} aria-label="Install Garden Planner on this device">Install</button>
+         <button className="gp-button gp-quiet gp-install" type="button" onClick={() => void pwa.install()} disabled={!pwa.isSupported} aria-label="Install RootDown on this device">Install</button>
         <button className="gp-button gp-quiet gp-export" type="button" onClick={exportPlan}><ArrowDownToLine size={17}/> Export</button>
         <button className="gp-button gp-quiet gp-export" type="button" onClick={() => fileInput.current?.click()}><ArrowUpFromLine size={17}/> Import</button>
-        <input ref={fileInput} className="gp-hidden" type="file" accept="application/json,.json" onChange={importPlan} aria-label="Choose garden planner archive JSON file"/>
+        <input ref={fileInput} className="gp-hidden" type="file" accept="application/json,.json" onChange={importPlan} aria-label="Choose RootDown archive JSON file"/>
         <button className="gp-button gp-icon" type="button" onClick={() => window.print()} aria-label="Print garden notebook"><Printer size={18}/></button>
          <button className="gp-button gp-icon gp-danger" type="button" onClick={reset} aria-label="Reset plantings in this bed"><RotateCcw size={18}/></button>
       </div>
     </section>
     <div className="gp-pwa-note" role="status"><span>{pwa.isReady ? 'OFFLINE SHELL READY' : pwa.isSupported ? 'OFFLINE SETUP' : 'OFFLINE UNAVAILABLE'}</span><p>{pwa.message}</p></div>
     <details className="gp-details gp-install-guide">
-      <summary>Install Garden Planner on iPhone, Android, or desktop</summary>
+      <summary>Install RootDown on iPhone, Android, or desktop</summary>
       <div className="gp-install-grid">
         <section aria-labelledby="install-ios-title"><h2 id="install-ios-title">iPhone and iPad</h2><ol><li>Open this page in Safari while online.</li><li>Tap Share, then Add to Home Screen.</li><li>Tap Add. Open the planner once online and wait for the offline shell notice.</li></ol></section>
         <section aria-labelledby="install-android-title"><h2 id="install-android-title">Android</h2><ol><li>Open this page in Chrome while online.</li><li>Tap the menu (⋮), then Install app or Add to Home screen.</li><li>Confirm, then wait for the offline shell notice before leaving.</li></ol></section>

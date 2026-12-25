@@ -1,5 +1,5 @@
 {
-  "id": "./", "name": "Morgan Garden Planner", "short_name": "Garden Planner",
+  "id": "./", "name": "RootDown", "short_name": "RootDown",
   "description": "Free, private, local-first garden planning.",
   "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
   "background_color": "#0B0D0E", "theme_color": "#0B0D0E",

@@ -22,9 +22,9 @@ npm run preview
 
 The build is written to `dist/`. No environment variables or credentials are needed for the current static site.
 
-## Free garden planner
+## RootDown — free garden planner
 
-Open **`/garden-planner/`** in the local Vite site or built static site. The planner is the port of the December 23 Phase 1 implementation, with an independent static entry, local IndexedDB storage, geometry and archive validation. No Replit Agent, backend, account, telemetry or live API is required. The Pages-compatible build uses relative asset URLs and a planner-scoped service worker.
+RootDown is the public name of the Morgan Garden Planner. Open **`/garden-planner/`** in the local Vite site or built static site. The planner is the port of the December 23 Phase 1 implementation, with an independent static entry, local IndexedDB storage, geometry and archive validation. No Replit Agent, backend, account, telemetry or live API is required. The Pages-compatible build uses relative asset URLs and a planner-scoped service worker.
 
 Older Replit-origin data does not automatically transfer to this origin. Export a JSON backup from the old planner, import it here, verify it, and retain the original backup. The planner is not yet deployed via GitHub Pages.
 
