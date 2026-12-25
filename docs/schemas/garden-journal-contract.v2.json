@@ -1,0 +1,108 @@
+{
+  "contractId": "morgan-garden-journal",
+  "contractVersion": 1,
+  "status": "proposed_not_runtime_implemented",
+  "fieldLogSchema": "field-log.v2.schema.json",
+  "photoMetadataSchema": "journal-photo-metadata.v2.schema.json",
+  "legacyPhotoMetadataDefaults": {
+    "capturedOn": null,
+    "capturedAt": null,
+    "captureTimeZone": null,
+    "caption": null,
+    "altText": null,
+    "widthPx": null,
+    "heightPx": null,
+    "representation": "legacy_original",
+    "originalSha256": null,
+    "originalSizeBytes": null,
+    "mediaAvailability": "present"
+  },
+  "principles": [
+    "Use the existing fieldLogs and photoBlobs stores, one record per photo owned by one field log; no parallel album database, duplicate image binaries, or garden-wide public upload.",
+    "One photo can be displayed in the all-garden gallery, a dated log, bed/plant history and a seed-lot research view by following explicit record links. These views are projections, not duplicate ownership.",
+    "Retain original filename and provenance. Preserve old photo bytes, SHA-256, size, creation timestamp and ID unchanged; never invent capture time, automatically diagnose a plant, or imply livestock safety.",
+    "Existing public website garden-log assets and private attachment originals do not automatically become local Journal records. Import only with explicit user selection; keep originals privately backed up."
+  ],
+  "views": {
+    "timeline": {
+      "defaultOrder": "Newest observation day first; within a day sort by verified observation time, then immutable createdAt and ID. Unknown observation date uses recorded day with explicit label, or undated group if unavailable; do not invent a date or timezone.",
+      "content": [
+        "Date",
+        "Garden/bed/planting/seed packet",
+        "Event type",
+        "Notes",
+        "Measurements with units/status",
+        "Thumbnail strip",
+        "Source and evidence tier",
+        "Media availability"
+      ]
+    },
+    "gallery": {
+      "defaultOrder": "Newest known capture day first; otherwise linked field-log observation day, then explicitly labeled record date. Stable tie-break by createdAt and ID.",
+      "content": [
+        "All photos across gardens",
+        "Month/year grouping",
+        "Photo detail with linked log, caption, provenance and date status",
+        "Photos with missing bytes have a placeholder rather than a silent omission"
+      ]
+    },
+    "filters": [
+      "Garden",
+      "Bed",
+      "Planting",
+      "Species (via known linked planting/seed packet only)",
+      "Seed packet/accession",
+      "Event type",
+      "Date range",
+      "Has photos",
+      "Text search"
+    ],
+    "researchCompare": "Select observations or photos across dates, side by side; visual comparison does not count plants, infer growth rate, diagnose disease, or prove genetic adaptation."
+  },
+  "ingest": {
+    "flow": [
+      "Select one or more photos from device",
+      "Preview and enter optional caption/alt text, capture day and time if known",
+      "Link to selected dated field log",
+      "Decode and resize one image at a time",
+      "Re-encode orientation-correct journal derivative",
+      "Validate exact output byte size and SHA-256",
+      "Commit photo metadata, stored derivative and field-log foreign keys atomically"
+    ],
+    "formats": {
+      "accept": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "heic": "Only if the runtime can decode it safely; otherwise prompt for a supported export. Do not claim iOS HEIC support before physical-device test."
+    },
+    "newDerivativePolicy": {
+      "maxLongEdgePx": 1600,
+      "preferredBytes": 512000,
+      "preferredOutput": [
+        "image/jpeg",
+        "image/webp"
+      ],
+      "hardOutputLimitBytes": 1048576,
+      "explanation": "A proposed ingest target, not an existing enforced limit. Reduce quality or dimensions within safe bounds; reject oversized output with a clear message rather than silently losing the original. Never modify the user's Camera Roll original. Large source files must be handled with conservative decoding limits."
+    },
+    "privacy": "Do not keep EXIF GPS metadata in derivatives; no geolocation request. Manual capture date/location entries only. Separate private originals remain user-controlled. Original hash/size optional, not invented; processing must not require decoding or hashing multiple photos simultaneously."
+  },
+  "localStorageAndBackup": {
+    "storage": "IndexedDB behind a future adapter; physical iOS eviction and quota behavior not guaranteed. No server upload or sync.",
+    "backupStatus": "Proposed visible last-exported date/time and count of record-changing edits since export. Stamp only after successful archive generation; distinguish a file being generated from a confirmed copy saved outside browser. Optional reminder after user-configurable edit count/days; never claim a backup exists before export completes.",
+    "dataOnly": "Preserve photo IDs and metadata in data-only archive with mediaAvailability omitted; show missing photo placeholders until matching media restored. Data-only JSON is not complete media backup.",
+    "fullMedia": "Separate ZIP or structured directory bundle of images plus versioned manifest; checksum each stored file and process sequentially. Do not accumulate base64 strings or whole image archives in mobile memory; bounded implementation to be specified/tested.",
+    "rendering": "Lazy thumbnails, bounded image decode/object URLs with revocation, paginated or virtualized gallery, no decoding entire season at once."
+  },
+  "acceptance": [
+    "Create dated garden log with photos; images appear in overall gallery and log view without binary duplication.",
+    "Filter by garden/bed/seed/accession and date without inventing associations; display time precision and missing image bytes.",
+    "Reload offline; saved journal notes, photos and filters remain usable.",
+    "Validate file type/size, photo checksum and transactional log ownership; handle quota, missing bytes and decode errors without partial write.",
+    "Import legacy v1 logs and untouched photos; migrate metadata as unknown where absent; verify data-only metadata and separate media restore produce same IDs and checksums.",
+    "Test iPhone Safari and installed home-screen PWA for onboarding, camera/Files selection, multiple photos, rotation, compression, storage pressure and backup/export. Verify memory with actual devices, do not infer from desktop Chromium.",
+    "Ensure no public network upload and no automatic exposure of private garden data."
+  ]
+}

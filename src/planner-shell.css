@@ -1,0 +1,8 @@
+:root { font-family: system-ui,sans-serif; background:#0B0D0E; color:#fff; --sans:system-ui,sans-serif; --mono:ui-monospace,monospace; }
+* { box-sizing: border-box; }
+body { margin:0; min-width: 320px; }
+.planner-home { padding: 12px max(15px,calc((100vw - 1230px) / 2 + 54px)); background:#15191C; }
+.planner-home a { display:inline-flex; min-height:44px; align-items:center; color:#4ECDC4; font-weight:600; }
+button,input,textarea,select { font:inherit; }
+:focus-visible { outline: 2px solid #FA8072; outline-offset: 3px; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }

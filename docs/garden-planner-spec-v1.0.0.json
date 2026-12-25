@@ -1,0 +1,489 @@
+{
+  "specId": "morgan-garden-planner",
+  "specVersion": "1.0.0",
+  "status": "adopted",
+  "product": {
+    "name": "Morgan Garden Planner",
+    "parentBrand": "Morgan S. Company",
+    "parentLine": "Software, Seeds, Systems",
+    "description": "A free, offline-first, deterministic 2D garden planner within the existing Morgan garden-advice website.",
+    "existingArtifact": "artifacts/garden-intake",
+    "route": "/garden-planner"
+  },
+  "guardrails": [
+    "Keep the existing repository, web app, route, calculator, journal, business routes, and garden data.",
+    "Do not create a new app or repository, publish, or push to main as part of this work.",
+    "No mandatory accounts, telemetry, advertising, checkout, proprietary AI service, or backend dependency.",
+    "Planner data is private to the browser unless the user explicitly exports it.",
+    "Do not reset or delete legacy planner data during migration.",
+    "Use nullable unknown values and source/cultivar context; never invent agronomic facts or claim generic estimates are guarantees.",
+    "Do not expose private external-project information."
+  ],
+  "storageAndUnits": {
+    "primary": "IndexedDB",
+    "databaseVersion": 1,
+    "localStorageAllowedFor": ["existing site accessibility preferences", "planner display, active garden, and active bed selection only"],
+    "canonicalUnits": {
+      "length": "cm",
+      "temperature": "C",
+      "mass": "g",
+      "precipitation": "mm",
+      "dates": "ISO-8601 calendar dates"
+    },
+    "conversionRule": "Persist canonical units; convert only at user-interface boundaries.",
+    "photoBytes": "Store as IndexedDB Blob records; FieldLog references photo IDs.",
+    "legacyMigration": {
+      "sourceKey": "morgan-garden-planner-v1",
+      "sourceSchemaVersion": 1,
+      "idempotent": true,
+      "preserveSourceKey": true,
+      "destructiveResetAllowed": false,
+      "legacyUnknownBedType": null,
+      "legacyRectangleShape": "rect"
+    },
+    "archive": {
+      "format": "JSON",
+      "versioned": true,
+      "transactionalImport": true,
+      "maximumPhotoBytes": 12582912,
+      "maximumArchiveBytes": 104857600,
+      "entityCoverage": [
+        "GardenProfile",
+        "Bed",
+        "PlantSpecies",
+        "PlantingInstance",
+        "ShadeObstacle",
+        "CompanionEdge",
+        "SeedPacket",
+        "FieldLog",
+        "WeatherSnapshot",
+        "PhotoBlob"
+      ],
+      "photos": "Lossless JSON archive includes Blob bytes encoded as Base64; no external photo sidecar is required in v1.",
+      "importConflictRule": "Additive merge by stable ID. Identical records are skipped; conflicting same-ID records reject the whole transaction without deleting or overwriting local data."
+    }
+  },
+  "interface": {
+    "palette": {
+      "background": "#0B0D0E",
+      "surface": "#15191C",
+      "elevated": "#1F262B",
+      "primaryText": "#FFFFFF",
+      "secondaryText": "#B8C4CC",
+      "coral": "#FA8072",
+      "teal": "#4ECDC4",
+      "alert": "#FF5A5F"
+    },
+    "outdoorSunlightToggle": true,
+    "outdoorSunlightPalette": {
+      "background": "#FAF3E3",
+      "surface": "#FFFDF7",
+      "primaryText": "#0B0D0E"
+    },
+    "minimumTouchTargetCssPx": 48,
+    "reducedMotion": true,
+    "keyboardAndTextAlternatives": "Every visual-editor operation has a keyboard-operable, labeled text alternative.",
+    "responsiveWidths": [390, 1440]
+  },
+  "phase1": {
+    "title": "Offline foundation, canonical domain model, and 2D planner",
+    "status": "complete",
+    "domainVersion": 1,
+    "entities": {
+      "GardenProfile": {
+        "fields": {
+          "id": "UUID",
+          "name": "string",
+          "coarseLatitude": "number|null; optional and entered by the user",
+          "coarseLongitude": "number|null; optional and entered by the user",
+          "zone": "string|null",
+          "springFrostMonthDay": "MM-DD|null",
+          "fallFrostMonthDay": "MM-DD|null",
+          "compassNorthDegrees": "number|null",
+          "displayUnits": "imperial|metric",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        },
+        "locationRule": "Never request browser geolocation or infer a location."
+      },
+      "Bed": {
+        "fields": {
+          "id": "UUID",
+          "gardenId": "UUID foreign key",
+          "legacyId": "string|null; preserves the old planner's bed identifier",
+          "name": "string",
+          "type": "raised|in-ground|container|trellis|null",
+          "shape": "rect|circle|polygon",
+          "position": "{xCm:number,yCm:number}|null; null when the old planner did not record a garden-plot position",
+          "dimensions": "{widthCm:number,lengthCm:number,diameterCm?:number}",
+          "polygonPoints": "Array<{xCm:number,yCm:number}>",
+          "rotationDegrees": "number",
+          "spacingMode": "square_foot|intensive_hex|row|null",
+          "sunExposure": "full|part|shade|unknown|null; retained for legacy garden beds",
+          "notes": "string; retained for legacy garden beds",
+          "displayUnitsOverride": "metric|imperial|null; preserves legacy per-bed display units",
+          "soilDepthCm": "number|null",
+          "soilPH": "number|null",
+          "irrigation": "string|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        },
+        "coordinateConvention": "Top-left local coordinates in centimeters; rotation is clockwise in degrees."
+      },
+      "PlantSpecies": {
+        "fields": {
+          "id": "UUID",
+          "slug": "string",
+          "commonName": "string",
+          "botanicalName": "string|null",
+          "family": "string|null",
+          "lifecycle": "annual|biennial|perennial|annual_or_biennial|annual_or_perennial|mixed|null",
+          "cultivarContext": "string|null",
+          "maturityDaysFromSeed": "number|null",
+          "maturityDaysFromTransplant": "number|null",
+          "indoorStartFrostOffsetDays": "number|null",
+          "directSowFrostOffsetDays": "number|null",
+          "transplantFrostOffsetDays": "number|null",
+          "spacingCm": "{min:number|null,typical:number|null,max:number|null}",
+          "plantsPerSquareFoot": "number|null",
+          "matureHeightCm": "number|null",
+          "matureSpreadCm": "number|null",
+          "rootDepthCm": "number|null",
+          "sunHoursPerDay": "{min:number|null,max:number|null}",
+          "germinationTemperatureC": "{min:number|null,max:number|null}",
+          "frostToleranceC": "number|null",
+          "waterNeed": "low|moderate|high|null",
+          "nitrogenRole": "fixer|heavy_feeder|light_feeder|unknown|null",
+          "seedViabilityYears": "number|null",
+          "rotationCooldownYears": "number|null",
+          "regionPlantingWindows": "Array<{region:string,months:Array<number>,sourceId:string}>",
+          "sources": "Array<{sourceId:string,verifiedFields:Array<string>,cultivarOrRegionContext:string|null}>",
+          "dataQuality": "source_backed|derived_estimate|illustrative|user_defined",
+          "isUserDefined": "boolean",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        },
+        "unknownRule": "Unverified agronomic fields stay null. Source values retain their region and cultivar context."
+      },
+      "PlantingInstance": {
+        "fields": {
+          "id": "UUID",
+          "bedId": "UUID foreign key",
+          "speciesId": "UUID foreign key",
+          "cultivar": "string|null",
+          "labelOverride": "string|null; preserves a legacy user-facing label",
+          "seedPacketId": "UUID|null",
+          "predecessorInstanceId": "UUID|null",
+          "seasonYear": "integer|null",
+          "position": "{xCm:number,yCm:number}",
+          "dimensions": "{widthCm:number|null,heightCm:number|null,depthCm:number|null}",
+          "matureSpreadCm": "number|null; distinct from center spacing",
+          "quantity": "number",
+          "status": "planned|started|transplanted|established|harvested|failed",
+          "schedule": "{pinned:boolean,plannedSowDate:string|null,plannedTransplantDate:string|null}",
+          "actualDates": "{sowedAt:string|null,transplantedAt:string|null,harvestedAt:string|null}",
+          "spacingOverrideCm": "number|null",
+          "intercroppingOverride": "boolean",
+          "legacyId": "string|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "ShadeObstacle": {
+        "status": "schema-only in Phase 1; no shade engine or editing UI",
+        "fields": {
+          "id": "UUID",
+          "gardenId": "UUID foreign key",
+          "geometry": "versioned geometry record",
+          "heightCm": "number|null",
+          "seasonalTransmittance": "number|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "CompanionEdge": {
+        "status": "schema-only in Phase 1; no compatibility claims or engine",
+        "fields": {
+          "id": "UUID",
+          "sourceSpeciesId": "UUID foreign key",
+          "targetSpeciesId": "UUID foreign key",
+          "direction": "directed|bidirectional",
+          "relation": "string",
+          "mechanism": "string|null",
+          "evidenceTier": "research|extension|observational|folklore|null",
+          "sourceIds": "Array<string>",
+          "note": "string|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "SeedPacket": {
+        "status": "schema-only in Phase 1; no inventory or sales UI",
+        "fields": {
+          "id": "UUID",
+          "speciesId": "UUID foreign key",
+          "cultivar": "string|null",
+          "vendor": "string|null",
+          "packYear": "integer|null",
+          "estimatedQuantity": "number|null",
+          "germinationOverride": "number|null",
+          "notes": "string|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "FieldLog": {
+        "status": "schema-only in Phase 1; no log or voice UI",
+        "fields": {
+          "id": "UUID",
+          "timestamp": "ISO-8601",
+          "targetType": "garden|bed|planting",
+          "targetId": "UUID",
+          "event": "string|null",
+          "notes": "string|null",
+          "transcript": "string|null",
+          "photoIds": "Array<UUID>",
+          "metrics": "Record<string,number|string|boolean|null>",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "WeatherSnapshot": {
+        "status": "schema-only in Phase 1; no weather adapter",
+        "fields": {
+          "id": "UUID",
+          "gardenId": "UUID foreign key",
+          "date": "YYYY-MM-DD",
+          "precipitationMm": "number|null",
+          "precipitationProbability": "number|null",
+          "temperatureMinC": "number|null",
+          "temperatureMaxC": "number|null",
+          "estimatedSoilTemperatureC": "number|null",
+          "advisories": "Array<string>",
+          "fetchedAt": "ISO-8601|null",
+          "createdAt": "ISO-8601",
+          "updatedAt": "ISO-8601"
+        }
+      },
+      "PhotoBlob": {
+        "status": "storage/archive support in Phase 1; no photo capture UI",
+        "fields": {
+          "id": "UUID",
+          "fieldLogId": "UUID foreign key",
+          "name": "string",
+          "mediaType": "string",
+          "sizeBytes": "integer",
+          "blob": "IndexedDB Blob",
+          "createdAt": "ISO-8601"
+        }
+      }
+    },
+    "speciesLibrary": {
+      "minimumSpecies": 20,
+      "implementedSpeciesCount": 29,
+      "chosenCoreFamilies": [
+        "Solanaceae",
+        "Cucurbitaceae",
+        "Brassicaceae",
+        "Fabaceae",
+        "Apiaceae",
+        "Amaryllidaceae",
+        "Asteraceae",
+        "Poaceae"
+      ],
+      "additionalMorganFlowerFamilies": ["Papaveraceae", "Liliaceae"],
+      "unknownFields": "Null, never guessed",
+      "genericEstimates": "Clearly labeled and linked to their source and region",
+      "sourceBasis": [
+        {
+          "id": "OSU-EC871",
+          "publisher": "Oregon State University Extension Service",
+          "url": "https://extension.oregonstate.edu/catalog/pub/ec-871-vegetable-gardening-oregon",
+          "use": "Oregon Region 1 coastal planting windows and crop spacing"
+        },
+        {
+          "id": "WSU-PNW-CH7",
+          "publisher": "Washington State University Extension",
+          "url": "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening",
+          "use": "Pacific Northwest crop spacing where the Oregon table lacks a row"
+        },
+        {
+          "id": "VT-BOTANICAL-CLASSIFICATION",
+          "publisher": "Virginia Tech",
+          "url": "https://welbaum.spes.vt.edu/seedproduction/botanical_classification.htm",
+          "use": "Botanical names and vegetable-family classification"
+        },
+        {
+          "id": "KEW-POWO",
+          "publisher": "Royal Botanic Gardens, Kew, Plants of the World Online",
+          "url": "https://powo.science.kew.org/",
+          "use": "Accepted botanical identity, family, and lifecycle where the species record states it"
+        }
+      ]
+    },
+    "geometry": {
+      "coordinateSpace": "centimeters",
+      "snapIncrementsCm": [5, 15.24, 30.48],
+      "rectBoundary": "inclusive edges",
+      "circleBoundary": "Euclidean distance from center <= radius",
+      "polygonBoundary": "point-in-polygon with explicit edge tolerance",
+      "rotatedBeds": "Transform garden/world points into bed-local coordinates before boundary checks.",
+      "visualPlan": "SVG or Canvas uses a uniform scale factor and preserves aspect ratio.",
+      "rectangleSquareFootEstimate": "floor(widthCm/30.48 * lengthCm/30.48 * plantsPerSquareFoot)",
+      "rectangleRowEstimate": "floor(widthCm/spacingCm) * floor(lengthCm/max(spacingCm,30))",
+      "hexPacking": "Staggered rows spaced by spacingCm*sqrt(3)/2; count only candidates contained by the actual bed boundary.",
+      "warnings": [
+        "Show spacing and geometric collision warnings.",
+        "Allow an explicit intercropping override without deleting or relocating records.",
+        "Bed resize preserves all planting records and marks out-of-bound instances."
+      ],
+      "unsupportedGeometry": "Keep records intact; disable only unsupported editing/count mode and explain why."
+    },
+    "pwa": {
+      "installable": true,
+      "serviceWorkerScope": "/garden-planner",
+      "appShellOffline": true,
+      "siteIsolation": "The worker is registered only on the planner route and must not control the home page, calculator, journal, contact, or business routes.",
+      "backendRequired": false
+    },
+    "ui": {
+      "bedEditor": "Multiple gardens and named beds; bed type, shape, dimensions, spacing mode, sun exposure, notes, optional soil fields, optional garden-plot position and rotation.",
+      "gardenProfile": "Name, optional manually entered zone, frost dates, coarse coordinates, compass north, and display units. Browser geolocation is never requested.",
+      "editorScope": "One bed is drawn at a time using local coordinates and a uniform scale; saved plot position and rotation do not create a whole-garden overview in Phase 1.",
+      "densityOverrides": "Plants-per-square-foot may be entered as a user estimate; metric display converts plants per square meter to the canonical plants-per-square-foot field.",
+      "resetBehavior": "Reset applies only to current-bed plantings after confirmation, preserves bed fields and other records, is undoable, and is blocked when it would orphan linked field logs."
+    }
+  },
+  "phase2": {
+    "title": "Time, rotation, companion graph, and estimated shade",
+    "status": "deferred",
+    "requirements": [
+      "Week/month timeline with active planting intervals.",
+      "Multi-year botanical-family rotation warnings.",
+      "Companion adjacency radius = max mature spreads + 30 cm; require spatial and temporal overlap.",
+      "Hide folklore-tier companion records by default; include at least 30 genuinely sourced edges before exposing a broad compatibility view.",
+      "Frost-offset scheduler with pinned nodes; shifting a pinned event by 14 days cascades exactly once to each unpinned dependent node.",
+      "Cycle detection; actual dates never move.",
+      "Solar altitude/azimuth shade estimate for a target date and local solar time, using longitude and compass north.",
+      "Project obstacle shadows with seasonal transmittance and mature-height approximation only.",
+      "Distinguish measured light from estimates; report estimated direct-sun hours and tall-crop shade warnings.",
+      "Treat the fourth dimension as estimated height and time; do not claim full 3D simulation."
+    ],
+    "acceptanceExamples": [
+      "Tomatoes following potatoes in the same bed in a prior season trigger a family-rotation warning.",
+      "A +14-day schedule shift does not shift any node more than once and never changes actual dates.",
+      "Folklore-only companion claims remain hidden by default."
+    ]
+  },
+  "phase3": {
+    "title": "Seed vault, batch field logging, photos, and ledgers",
+    "status": "deferred",
+    "requirements": [
+      "Seed viability is a storage-dependent estimate, not a germination guarantee.",
+      "Seed shopping delta is not actual or guaranteed germination.",
+      "Support one-tap dirty-hands batch field entries.",
+      "Support offline photo logs using local photo Blobs.",
+      "Voice input is optional, explicitly opted into, and offered only when browser speech recognition is genuinely available offline; always provide typed entry.",
+      "Export CSV yield, seed, and task ledgers.",
+      "Seed collection is personal inventory, not a commercial seed store."
+    ],
+    "acceptanceExamples": [
+      "Show viability examples only when a source justifies the value and storage context is known.",
+      "Inventory delta is calculated from user-owned quantities, not inferred seed sales or guaranteed germination."
+    ]
+  },
+  "phase4": {
+    "title": "Optional weather, forecast suggestions, and print",
+    "status": "deferred",
+    "requirements": [
+      "Optional consent-based weather adapter; no backend dependency.",
+      "Use coarse/manual location only; never collect precise location automatically.",
+      "Record fetched timestamp and expiry; degrade clearly offline.",
+      "Precipitation >=10 mm or probability >=70% suggests reconsidering watering only; never changes a watering action and states soil/container conditions matter.",
+      "Tender-crop frost warning at <=2 C; heat warning at >=35 C.",
+      "Forecast alerts are limited to active and relevant crops.",
+      "Print letter/A4 with legend and generation date."
+    ],
+    "acceptanceExamples": [
+      "No forecast-derived alert appears for inactive or irrelevant crops.",
+      "Weather alerts remain suggestions and never alter watering records."
+    ]
+  },
+  "acceptance": {
+    "phase1": [
+      "Keep all existing public routes and calculator semantics.",
+      "Migrate legacy localStorage planner records into IndexedDB idempotently without deleting the old key.",
+      "Use UUIDs and enforce entity foreign keys and stable IDs.",
+      "Unit conversions preserve physical dimensions and only occur at the UI boundary.",
+      "Rectangle, circle, polygon, and rotated-bed boundary checks use actual geometry.",
+      "Square-foot, row, and hex estimates are deterministic and clearly labeled as estimates.",
+      "Collision and resize warnings preserve records.",
+      "Versioned archive validation and import are atomic; custom species and photo Blobs round-trip losslessly.",
+      "Offline planner reload succeeds after the scoped app shell is installed; public non-planner routes remain outside the worker scope.",
+      "Typecheck, tests, build, mobile 390px and desktop accessibility checks pass."
+    ],
+    "future": [
+      "Offline batch logging, sourced companion filtering, schedule cascade, rotation warnings, viability estimates, inventory delta, forecast suggestions, and print format acceptance are deferred to their named phases."
+    ]
+  },
+  "openUnknowns": [
+    {
+      "id": "required-family-set",
+      "detail": "The request referred to eight required families but did not name them. Phase 1 uses eight common food-garden families and includes Papaveraceae and Liliaceae as additional families for the requested California poppy and tulip presets.",
+      "resolution": "Documented assumption; revise the curated set if the user provides a different family list."
+    },
+    {
+      "id": "legacy-bed-type",
+      "detail": "The v1 planner does not record raised, in-ground, container, or trellis type.",
+      "resolution": "Migrate the type as null; never infer a bed construction type."
+    },
+    {
+      "id": "garden-location",
+      "detail": "The current planner has no zone or frost dates.",
+      "resolution": "Use null until the user enters them; never geolocate automatically."
+    },
+    {
+      "id": "species-cultivars",
+      "detail": "Spacing, maturity, height, spread, roots, sun, germination, frost, water, nitrogen, seed viability, and rotation needs can vary by cultivar and source region.",
+      "resolution": "Keep unsupported values null and show source region/cultivar context."
+    },
+    {
+      "id": "existing-weather-and-research-records",
+      "detail": "The current source audit found the public garden journal and photo-intake flow, but no separate NASA/weather record store or seed-vault/log UI to migrate.",
+      "resolution": "Preserve existing public journal, photos, intake, backend, and routes unchanged. Add schema-only records for future Phase 2–4 work; do not invent or populate historical data."
+    },
+    {
+      "id": "browser-storage-capacity",
+      "detail": "IndexedDB quota varies by browser and device; photo Blob storage is supported but no photo-capture UI exists in Phase 1.",
+      "resolution": "Limit individual photos to 12 MiB and archives to 100 MiB, surface storage errors, and keep photo capture deferred."
+    },
+    {
+      "id": "seed-database-rights",
+      "detail": "The user did not specify licensing for external species datasets.",
+      "resolution": "Use cited public extension/taxonomy sources and manually curated facts; do not bulk copy proprietary seed-catalog data."
+    }
+  ],
+  "deviations": [
+    {
+      "id": "families-not-named",
+      "detail": "The selected eight core families are an explicit implementation assumption because the request did not enumerate them."
+    },
+    {
+      "id": "unknown-bed-type",
+      "detail": "Legacy bed type is stored as null instead of fabricated as one of the four types."
+    },
+    {
+      "id": "unknown-agronomy",
+      "detail": "Unverified agronomic facts remain null even if that makes some estimates unavailable."
+    },
+    {
+      "id": "whole-garden-overview-deferred",
+      "detail": "Phase 1 stores editable bed positions and rotations but shows the scaled local-coordinate drawing for one bed at a time."
+    },
+    {
+      "id": "photo-capture-ui-deferred",
+      "detail": "Photo Blob storage and lossless archive support are present, but users cannot create new FieldLog/PhotoBlob records from the planner interface until Phase 3."
+    }
+  ],
+  "verifiedOn": "2026-12-23"
+}

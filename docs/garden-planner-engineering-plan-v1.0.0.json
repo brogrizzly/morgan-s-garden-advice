@@ -1,0 +1,195 @@
+{
+  "planId": "morgan-garden-planner-phase-1",
+  "planVersion": "1.0.0",
+  "spec": "garden-planner-spec-v1.0.0.json",
+  "status": "implemented_unpublished",
+  "checkpoint": {
+    "branch": "backup/garden-planner-phase1-2026-12-23",
+    "commit": "94a607c",
+    "workingTreeWasClean": true,
+    "pushPerformed": false
+  },
+  "audit": {
+    "currentPlanner": {
+      "route": "/garden-planner",
+      "domain": "version-1 GardenPlan with rectangular beds and flower instances",
+      "persistence": "morgan-garden-planner-v1 in localStorage",
+      "currentEntities": ["GardenBed", "GardenPlant"],
+      "currentPwa": "No manifest or service worker",
+      "currentOfflineStorage": "None beyond localStorage",
+      "currentCalculator": "Separate route and tested local volume calculations"
+    },
+    "preservedExistingRoutes": [
+      "/",
+      "/services",
+      "/portfolio",
+      "/about",
+      "/calculator",
+      "/contact",
+      "/privacy",
+      "/terms"
+    ],
+    "publicScopeBoundary": "PWA service worker will be registered only for /garden-planner."
+  },
+  "phase1": {
+    "status": "complete",
+    "implementationSteps": [
+      {
+        "id": "P1-DOCS",
+        "title": "Version the adopted spec and plan",
+        "status": "complete",
+        "files": [
+          "artifacts/garden-intake/docs/garden-planner-spec-v1.0.0.json",
+          "artifacts/garden-intake/docs/garden-planner-engineering-plan-v1.0.0.json"
+        ]
+      },
+      {
+        "id": "P1-DOMAIN",
+        "title": "Build canonical records and deterministic geometry",
+        "status": "complete",
+        "deliverables": [
+          "Versioned entity types and strict schemas",
+          "UUID and foreign-key validation",
+          "Unit conversion boundaries",
+          "Rectangle, circle, polygon, rotation, snapping, square-foot, row, and hex geometry",
+          "Boundary/collision/resize warnings that preserve planting records"
+        ]
+      },
+      {
+        "id": "P1-CATALOG",
+        "title": "Create a sourced offline species catalog",
+        "status": "complete",
+        "deliverables": [
+          "At least 20 species across the documented eight core families",
+          "Morgan flower entries, with California poppy and tulip in additional families",
+          "Source, region, and cultivar metadata",
+          "Unknown agronomic values remain null"
+        ]
+      },
+      {
+        "id": "P1-IDB",
+        "title": "Add IndexedDB stores and safe legacy migration",
+        "status": "complete",
+        "deliverables": [
+          "IndexedDB schema v1 with indexes and PhotoBlob store",
+          "Idempotent migration from the old localStorage plan",
+          "Keep legacy localStorage untouched as a recovery copy",
+          "Initialize an empty garden without inserting fake inventory"
+        ]
+      },
+      {
+        "id": "P1-ARCHIVE",
+        "title": "Add validated transactional JSON archive",
+        "status": "complete",
+        "limits": {
+          "maximumPhotoBytes": 12582912,
+          "maximumArchiveBytes": 104857600,
+          "importPolicy": "Atomic additive merge; identical IDs are skipped and conflicting IDs are rejected."
+        },
+        "deliverables": [
+          "Versioned archive of every entity store and custom species",
+          "Lossless Base64 photo Blob records",
+          "Atomic additive merge by ID",
+          "Reject invalid, broken-FK, or conflicting archives without partial writes"
+        ]
+      },
+      {
+        "id": "P1-PWA",
+        "title": "Install the planner as a scoped offline PWA",
+        "status": "complete",
+        "deliverables": [
+          "Planner-only web manifest",
+          "Planner-only service worker scope",
+          "Cache the built app shell and same-origin static assets",
+          "Do not intercept or change non-planner company-site routes"
+        ]
+      },
+      {
+        "id": "P1-UI",
+        "title": "Integrate the Phase 1 planner interface",
+        "status": "complete",
+        "deliverables": [
+          "Preserve existing calculator and business routes",
+          "Profile, bed shape/type/position, species, and planting editing",
+          "High-contrast dark palette and outdoor-sunlight toggle",
+          "48px controls, keyboard/text alternatives, reduced-motion support"
+        ]
+      },
+      {
+        "id": "P1-VERIFY",
+        "title": "Verify data safety, offline use, and responsive access",
+        "status": "complete",
+        "checks": [
+          "Existing and new unit tests",
+          "Migration idempotence and persistence",
+          "Invalid import and lossless round trip",
+          "Offline reload after service-worker installation in the production build",
+          "Service-worker scope does not control the company home page",
+          "No API requests from the planner",
+          "390px mobile and desktop layout, touch target, and keyboard/focus checks",
+          "Workspace typecheck and artifact build"
+        ]
+      }
+    ],
+    "knownDeviations": [
+      "The required eight families were not enumerated; the selected eight are recorded in the spec.",
+      "Legacy bed type and garden-plot position are null because the old model did not store them; spacing mode remains null until selected.",
+      "A whole-garden spatial overview is not included in Phase 1. Bed position and rotation can be entered and saved, while the drawing shows one bed in local coordinates.",
+      "Legacy flower spacing remains explicitly illustrative; unknown agronomic values remain null.",
+      "There is no planner UI yet for logs, photos, seed packets, companions, shade, weather, or NASA data; their versioned schemas/storage are scaffolded as requested."
+    ],
+    "knownUnknowns": [
+      "The current source audit found the public October garden journal and existing photo-intake flow, but no separate NASA/weather record store or additional seed-vault/log UI to migrate.",
+      "User-entered zone, frost dates, compass north, and coarse coordinates remain optional and unknown until entered.",
+      "Source-specific cultivar and region requirements are incomplete for some species; unverified facts stay null.",
+      "Browser storage quota varies by device; archive sizes are bounded, but photo storage capacity is still subject to browser quota."
+    ]
+  },
+  "deferredPhases": {
+    "phase2": {
+      "status": "deferred",
+      "scope": "Timeline, rotation warnings, evidence-tiered companion graph, frost-offset scheduler, solar/shade estimates."
+    },
+    "phase3": {
+      "status": "deferred",
+      "scope": "Seed vault, viability estimates, batch logs, optional offline voice, photos UI, CSV ledgers."
+    },
+    "phase4": {
+      "status": "deferred",
+      "scope": "Optional weather adapter, contextual alerts, letter/A4 print layouts."
+    }
+  },
+  "verificationResults": [
+    {
+      "check": "automatedTests",
+      "result": "passed",
+      "details": "25 tests passed, including existing material calculator tests and Phase 1 catalog, geometry, migration, persistence, and archive tests."
+    },
+    {
+      "check": "workspaceTypecheck",
+      "result": "passed",
+      "details": "pnpm run typecheck completed for libraries, website, API server, mockup sandbox, and scripts."
+    },
+    {
+      "check": "productionBuild",
+      "result": "passed",
+      "details": "Artifact build passed. SITE_URL is unset, so canonical URLs and sitemap generation remain deferred until the actual production URL is configured."
+    },
+    {
+      "check": "offlinePersistenceAndIsolation",
+      "result": "passed",
+      "details": "Chromium loaded the production build, placed Calendula, reloaded with the placement preserved, then reloaded offline from the scoped app shell; no /api requests occurred and the home route was not controlled."
+    },
+    {
+      "check": "responsiveAndTouchTargets",
+      "result": "passed",
+      "details": "390px and desktop previews rendered without horizontal overflow. Visible planner controls measured at least 48px tall; the hidden archive file input is not a touch control."
+    },
+    {
+      "check": "privacyAndRoutes",
+      "result": "passed",
+      "details": "The eight pre-existing public routes remain declared. The existing advice intake now uses the company identity instead of a personal first name; the public site and planner files contain no founder name, personal contact details, private project names, or private project links."
+    }
+  ],
+  "noPublishOrPush": true
+}

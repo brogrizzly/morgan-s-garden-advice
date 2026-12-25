@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morgan:garden:journal-photo-metadata:2",
+  "title": "Morgan Garden Journal Photo Metadata — proposed v2 projection",
+  "description": "Metadata projection for journal rendering and a future media manifest; not a complete ZIP schema or replacement for the existing v1 PhotoBlob store. sha256 and sizeBytes describe the stored representation; omitted media retains identity and metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "fieldLogId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "mediaType": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capturedOn": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "capturedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "captureTimeZone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "caption": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "altText": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "widthPx": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "heightPx": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "representation": {
+      "enum": [
+        "legacy_original",
+        "journal_derivative",
+        "original"
+      ]
+    },
+    "originalSha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "originalSizeBytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mediaAvailability": {
+      "enum": [
+        "present",
+        "omitted"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "fieldLogId",
+    "name",
+    "mediaType",
+    "sizeBytes",
+    "sha256",
+    "createdAt",
+    "capturedOn",
+    "capturedAt",
+    "captureTimeZone",
+    "caption",
+    "altText",
+    "widthPx",
+    "heightPx",
+    "representation",
+    "originalSha256",
+    "originalSizeBytes",
+    "mediaAvailability"
+  ]
+}

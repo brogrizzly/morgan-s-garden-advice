@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morgan:garden:seed-packet:2",
+  "title": "Morgan Garden Planner SeedPacket — domain schema v2",
+  "description": "One physical seed lot or separately tracked accession. Null means unknown/not recorded. Germination override is a planning input, not a measured test result.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "speciesId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "cultivar": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "vendor": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "packYear": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 9999
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "estimatedQuantity": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "germinationOverride": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "accessionCode": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lotCode": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceType": {
+      "enum": [
+        "unknown",
+        "purchased",
+        "garden_harvest",
+        "exchanged",
+        "gifted",
+        "other"
+      ]
+    },
+    "sourceGardenId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceBedId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceFieldLogId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "acquiredOn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "harvestedOn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quantityUnit": {
+      "enum": [
+        "seeds",
+        "g",
+        "packets",
+        null
+      ]
+    },
+    "quantityBasis": {
+      "enum": [
+        "unknown",
+        "estimated",
+        "counted",
+        "weighed"
+      ]
+    },
+    "quantityCountedOn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "unknown",
+        "active",
+        "depleted",
+        "archived"
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parentSeedPacketIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uuid"
+          },
+          "uniqueItems": true
+        },
+        "maternalPlantingIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uuid"
+          },
+          "uniqueItems": true
+        },
+        "pollenParentPlantingIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uuid"
+          },
+          "uniqueItems": true
+        },
+        "pollinationMethod": {
+          "enum": [
+            "unknown",
+            "open",
+            "controlled_cross",
+            "self",
+            "mixed"
+          ]
+        },
+        "evidenceTier": {
+          "$ref": "#/$defs/evidenceTier"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "generation",
+        "parentSeedPacketIds",
+        "maternalPlantingIds",
+        "pollenParentPlantingIds",
+        "pollinationMethod",
+        "evidenceTier",
+        "notes"
+      ]
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "locationLabel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 150
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sealed": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "temperatureC": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -273.15
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relativeHumidityPercent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "locationLabel",
+        "sealed",
+        "temperatureC",
+        "relativeHumidityPercent",
+        "notes"
+      ]
+    },
+    "evidenceTier": {
+      "$ref": "#/$defs/evidenceTier"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "id",
+    "speciesId",
+    "cultivar",
+    "vendor",
+    "packYear",
+    "estimatedQuantity",
+    "germinationOverride",
+    "notes",
+    "createdAt",
+    "updatedAt",
+    "accessionCode",
+    "lotCode",
+    "sourceType",
+    "sourceGardenId",
+    "sourceBedId",
+    "sourceFieldLogId",
+    "acquiredOn",
+    "harvestedOn",
+    "quantityUnit",
+    "quantityBasis",
+    "quantityCountedOn",
+    "status",
+    "lineage",
+    "storage",
+    "evidenceTier",
+    "sources"
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceTier": {
+      "enum": [
+        "unknown",
+        "extension_verified",
+        "botanical_literature",
+        "field_observation",
+        "folklore_unverified"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidenceTier": {
+          "$ref": "#/$defs/evidenceTier"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accessedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "evidenceTier",
+        "title",
+        "sourceUrl",
+        "citation",
+        "accessedAt",
+        "notes"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "quantityUnit",
+          "quantityBasis"
+        ],
+        "properties": {
+          "quantityUnit": {
+            "const": "seeds"
+          },
+          "quantityBasis": {
+            "const": "counted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "estimatedQuantity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "depleted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "estimatedQuantity": {
+            "enum": [
+              0,
+              null
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
