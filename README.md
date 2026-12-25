@@ -22,17 +22,27 @@ npm run preview
 
 The build is written to `dist/`. No environment variables or credentials are needed for the current static site.
 
+## Free garden planner
+
+Open **`/garden-planner/`** in the local Vite site or built static site. The planner is the port of the December 23 Phase 1 implementation, with an independent static entry, local IndexedDB storage, geometry and archive validation. No Replit Agent, backend, account, telemetry or live API is required. The Pages-compatible build uses relative asset URLs and a planner-scoped service worker.
+
+Older Replit-origin data does not automatically transfer to this origin. Export a JSON backup from the old planner, import it here, verify it, and retain the original backup. The planner is not yet deployed via GitHub Pages.
+
+See [GitHub planner port verification](docs/GARDEN_PLANNER_GITHUB_PORT_2026-12-25.md) for the test record and limitations.
+
 ## Checks and tests
 
 ```sh
 npm run lint
 npm test
+npm run test:planner
 npm run build
 npx playwright install chromium
 npm run test:browser
 ```
 
 - `npm test` checks local documentation links, research JSON, and original photograph hashes, sizes, and manifest coverage. It runs offline and does not verify external URLs or factual claims.
+- `npm run test:planner` runs legacy and Phase 1 geometry, migration, IndexedDB and archive tests.
 - `npm run test:browser` serves the production build and checks the rendered journal, photograph decoding, navigation, intake status, button contrast, and narrow-screen layout. Run `npm run build` first. Browser checks do not depend on external stock-image services.
 - `npm run check` runs lint, repository tests, the build, and browser tests in sequence. Install the Playwright browser first; on Linux, `npx playwright install --with-deps chromium` also installs required system libraries.
 
