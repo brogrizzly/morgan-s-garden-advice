@@ -1,0 +1,182 @@
+{
+  "contractId": "morgan-garden-photo-identification-and-seed-intake",
+  "contractVersion": 1,
+  "status": "proposed_not_runtime_implemented",
+  "baseCommit": "107a3de818583869d186354002fd14436f8fd95d",
+  "dependencies": {
+    "journal": "garden-journal-contract.v2.json",
+    "seedPacket": "seed-packet.v2.schema.json",
+    "fieldLog": "field-log.v2.schema.json",
+    "photoMetadata": "journal-photo-metadata.v2.schema.json"
+  },
+  "principles": [
+    "Local-first and manual workflows always available. No required accounts, automatic network requests, third-party photo uploads, or AI service to use the planner.",
+    "Separate plant recognition, taxonomic lookup, packet text recognition, product lookup and human confirmation. A label, OCR token or model candidate is not a verified fact.",
+    "Use the shared journal photo pipeline, local draft state and explicit confirmation. Link stored photo IDs; never duplicate binary images just to show them in seed and plant views.",
+    "Do not use exact device location, EXIF GPS, face recognition or personal identifiers. No autonomous species/cultivar claims, toxicity/safety advice, diagnostics or germination predictions."
+  ],
+  "flows": {
+    "plantIdentification": {
+      "userEntry": "Journal > Add photo > Identify plant",
+      "input": [
+        "One or more photos representing the same individual",
+        "Optional organ tags: flower, leaf, fruit, bark, habit",
+        "Optional coarse region manually chosen; not transmitted by default"
+      ],
+      "localMode": "Search the built-in and custom species catalog manually; preserve an unidentified observation. An offline image model is a later option only after licensing, device, accuracy and energy tests.",
+      "optionalOnlineMode": "Display the provider and transmission notice before sending explicitly selected, cropped, minimized images. A configured server-side adapter is required for secret-key APIs. Do not expose shared API credentials in a static Pages bundle or persist/log keys.",
+      "result": [
+        "Ranked candidate taxa",
+        "Scientific and common names when returned",
+        "Provider-specific score when available (not calibrated certainty)",
+        "Provider, model/version when supplied, request date, source links",
+        "No-match and ambiguous states"
+      ],
+      "review": [
+        "Photograph quality guidance; request a different organ photo when uncertain.",
+        "Choose candidate, keep as unidentified, or manually enter a name.",
+        "Save only a human-confirmed observation link with candidate provenance; do not silently overwrite known species or previous observations. Confirmation means gardener-selected, not scientific verification.",
+        "Do not infer cultivar, parentage, toxicity or safe livestock feed from image match. Unverified goat_safety stays unknown."
+      ]
+    },
+    "seedPacketScan": {
+      "userEntry": "Seed library > Scan seed packet (also accessible from Journal)",
+      "input": [
+        "Front label",
+        "Back instructions",
+        "Optional barcode or SKU photo; manual code entry fallback"
+      ],
+      "localOcr": "Proposed browser OCR in one bounded worker using self-hosted language/core/worker assets. Explicit first-use asset download/cache. Local text and crop processing; no upload. Terminate worker on completion/cancel. Device and memory tests required before claiming reliable offline OCR.",
+      "fields": [
+        "Vendor/brand",
+        "Printed common name",
+        "Printed scientific name",
+        "Cultivar/variety name",
+        "Lot code",
+        "Pack year",
+        "Sell-by date",
+        "Printed germination date and percentage, explicitly a label claim",
+        "Printed quantity and unit (count, mass, packet)",
+        "Sowing depth",
+        "Within-row and between-row spacing",
+        "Germination range/days",
+        "Maturity days and stated starting point if given",
+        "Light/sun instructions",
+        "Printed sowing windows",
+        "Barcode/GTIN/SKU",
+        "Packet notes"
+      ],
+      "lookup": "Match local catalog first. If user elects online lookup, submit extracted nonpersonal text identifiers only (vendor, variety, botanical name or product code) to a permitted lookup adapter/server or open an exact vendor search. Taxonomic sources validate names; manufacturer pages support matching product/cultivar only when identifiable; regional extension guidance is contextual and never overrides packet instructions. Automatic cross-origin vendor scraping, a universal barcode index, and unrestricted web search are not assumed available in static Pages.",
+      "review": "Show raw text, field candidates, source, status, normalized unit and conflicts alongside packet crop. Unknown stays blank. Confirm/edit each proposed field or leave unconfirmed. Save packet, source-linked field log and photo records atomically only after review; link an existing packet by explicit choice. Stable IDs and duplicate source checks prevent repeated scans from silently creating or merging lots.",
+      "mapping": {
+        "seedPacket": "Map confirmed vendor, cultivar, lotCode, packYear, quantity, unit and source fields into existing proposed SeedPacket. Do not turn printed germination claim into germinationOverride or a measured trial without explicit user action. Do not infer lineage or harvest/acquired dates.",
+        "species": "Match or explicitly create a user-defined species record; cultivar/product instructions remain separate as source-tagged packet claims. Do not change shared species defaults automatically.",
+        "journal": "Attach original photo evidence or a verified derivative via fieldLog/photoMetadata contract; a scan draft is transient local state until accepted. Durable scan evidence requires reviewed extension of field-log schema or explicit linked record and archive coverage; do not sneak fields into strict v2 schema."
+      }
+    }
+  },
+  "draftEvidenceShape": {
+    "status": "temporary_advisory_only",
+    "draftId": "UUID",
+    "mode": [
+      "plant_identification",
+      "seed_packet_scan"
+    ],
+    "createdAt": "RFC3339",
+    "photoIds": "UUIDs of accepted stored photos; a pre-save draft may use temporary local handles instead",
+    "rawOcrText": "string|null; untrusted, never execute",
+    "provider": {
+      "name": "string|null",
+      "version": "string|null",
+      "retrievedAt": "RFC3339|null",
+      "sourceUrl": "https URL|null"
+    },
+    "candidates": [
+      {
+        "displayName": "string",
+        "taxonId": "string|null",
+        "confidenceScore": "number|null; only when supplied by provider",
+        "status": [
+          "proposed",
+          "human_selected",
+          "rejected"
+        ],
+        "source": "source reference"
+      }
+    ],
+    "fieldCandidates": [
+      {
+        "fieldKey": "stable identifier",
+        "rawValue": "string|null",
+        "normalizedValue": "string|number|boolean|null",
+        "unit": "string|null",
+        "origin": [
+          "packet_ocr",
+          "vendor_lookup",
+          "taxonomy_lookup",
+          "extension_context",
+          "human_entry"
+        ],
+        "confidenceScore": "number|null; only if supported",
+        "status": [
+          "unread",
+          "proposed",
+          "confirmed",
+          "rejected"
+        ],
+        "sourceUrl": "https URL|null",
+        "sourcePhotoId": "UUID|null",
+        "retrievedAt": "RFC3339|null"
+      }
+    ],
+    "note": "Draft shape illustrates a future validated contract, not a shipped DB store. Provider scores not interchangeable. Keep source snapshots and contradictory candidates; only confirmed mapped values enter canonical records."
+  },
+  "providerCandidates": [
+    {
+      "name": "Tesseract.js",
+      "role": "Local browser OCR",
+      "source": "https://github.com/naptha/tesseract.js/blob/master/docs/local-installation.md",
+      "requirements": "Pin license-compatible assets, self-host/cache worker, WASM core and language files; no default CDN. Benchmark iOS memory and accuracy."
+    },
+    {
+      "name": "Pl@ntNet",
+      "role": "Optional network plant identification",
+      "source": "https://my.plantnet.org/doc/api/identify",
+      "terms": "https://my.plantnet.org/terms_of_use",
+      "pricing": "https://my.plantnet.org/pricing",
+      "requirements": "API account/key, provider review and user consent. Current vendor terms describe up to 500 identification queries/day free; do not promise permanence, unlimited use, or no backend cost. Respect attribution, rate limits and image-license restrictions. No API connection created."
+    },
+    {
+      "name": "GBIF Taxon API",
+      "role": "Taxonomic name/synonym lookup, not cultivar or plant identification",
+      "source": "https://techdocs.gbif.org/en/openapi/",
+      "requirements": "Check selected endpoint and response for exact, ambiguous and no-match cases. Preserve source/rank."
+    },
+    {
+      "name": "Oregon State University Extension",
+      "role": "Regional planting guidance, including Oregon coast context",
+      "source": "https://extension.oregonstate.edu/catalog/pub/ec-871-vegetable-gardening-oregon",
+      "requirements": "Source field-specific values with region/cultivar context; uncertainty and no site guarantee."
+    }
+  ],
+  "acceptance": [
+    "Local-only OCR: front/back capture, crop/rotate, one-worker memory cap, extracted text and candidates editable; no network after assets cached; manual entry works on OCR failure.",
+    "Exact product match only when vendor and packet identifiers corroborate; distinguish taxon lookup, product match, manufacturer claim and user correction. Missing/ambiguous data remains unresolved.",
+    "Unconfirmed scans never change existing garden plans, species defaults, seed quantities or logs. Cancel leaves canonical records unchanged; confirm writes linked records transactionally and export/import preserves evidence.",
+    "Optional identification: explicit consent before third-party photo upload, no precise location or EXIF GPS, no secret in client bundle, provider failure/quota/offline fallback, no automatic safety classification.",
+    "Test representative seed labels (small text, glare, curved packaging, mixed front/back, dates/lot codes, unit errors) and difficult plants (repeated views of same plant, near lookalikes, non-plant photo, ambiguous species). Use physical iPhone Safari/Home Screen install, record memory/timing and exact field accuracy; do not claim results before tests.",
+    "Existing journal, geometry, archive migration, offline reload and photo bounds remain intact."
+  ],
+  "implementationOrder": [
+    "Journal and photo-safety/migration foundations",
+    "Local seed-packet OCR + manual review and local catalog mapping",
+    "Opt-in text lookup and taxonomy/product references",
+    "Opt-in plant photo identification adapter after provider/key/consent policy review",
+    "Optional on-device plant recognition experiment; no model size or device accuracy claims before benchmarks"
+  ],
+  "nonGoals": [
+    "No paid subscription or provider account created by this checkpoint.",
+    "No images sent or credentials stored; original user photo library unchanged.",
+    "No runtime dependencies, API routes, UI feature, schema migration or deployment enabled by this documentation checkpoint."
+  ]
+}

@@ -13,6 +13,11 @@ Design checkpoint, December 25, 2026. This documents the next schema contract fo
 | [journal-photo-metadata.v2.schema.json](journal-photo-metadata.v2.schema.json) | Metadata projection for journal photos and future separate media manifest; existing blobs retain their IDs and hashes. |
 | [garden-journal-contract.v2.json](garden-journal-contract.v2.json) | Unified chronological journal/gallery behavior, ingest and backup boundaries, mobile acceptance. |
 
+## Photo recognition and seed packet intake (next feature)
+
+- [Photo identification and seed packet scanning](photo-scan-intake.md): separate local OCR, optional online plant identification, source-aware review and journal links.
+- [Machine-readable intake contract](photo-scan-intake-contract.v1.json): draft fields, consent, storage boundaries, candidate providers and acceptance tests.
+
 ## Research model
 
 **SeedPacket** represents a physical lot, not a proven cultivar. A packet may reference a source garden, bed or collection log, and documented parent seed packets and maternal/pollen-parent planting instances. Open pollination remains open and unknown parentage remains unknown. Quantities retain both unit and basis; old untyped quantities are preserved without assuming they count seeds. Never discard the original packet or claim an offspring is genetically hardy based on a winter flower.
