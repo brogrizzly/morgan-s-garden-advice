@@ -1,0 +1,234 @@
+{
+  "contractId": "morgan-garden-seed-field-migration",
+  "contractVersion": 1,
+  "status": "proposed_not_runtime_implemented",
+  "baseCommit": "b2ee83efb05e1ff48ac2f7629676ad50ba6875cf",
+  "domainSchema": {
+    "fromVersion": 1,
+    "toVersion": 2,
+    "recordSchemas": {
+      "seedPackets": "seed-packet.v2.schema.json",
+      "fieldLogs": "field-log.v2.schema.json"
+    },
+    "recordKeysAndStoreNames": "Preserve the existing camelCase property names and IndexedDB store identities; do not rename stores."
+  },
+  "archiveEnvelope": {
+    "legacy": {
+      "format": "morgan-garden-planner",
+      "archiveVersion": 1,
+      "domain.version": 1,
+      "schema_version": "absent in valid legacy archives"
+    },
+    "proposed": {
+      "format": "morgan-garden-planner",
+      "archiveVersion": 2,
+      "schema_version": 2,
+      "domain.version": 2,
+      "archiveKind": [
+        "data_only",
+        "full_media"
+      ]
+    },
+    "rules": [
+      "Archive format version describes serialization; schema_version describes record structure; domain.version must equal schema_version. IndexedDB database version is independent.",
+      "New archives require an integer schema_version. Accept missing schema_version only for a strictly validated legacy archiveVersion 1/domain.version 1 envelope. Reject contradictory or unsupported versions.",
+      "Version 2 is reserved until all ten stores, both archive modes, complete reference validation, and transactional persistence pass tests. This contract is not an implementation of that envelope.",
+      "Data-only archives must preserve photo IDs and metadata, explicitly mark absent bytes and remain distinguishable from full media archives. Full media bundle requires a separately specified manifest and hash validation; never silently discard photos.",
+      "Legacy photo bytes and SHA-256 values remain unchanged. Do not downscale old media during migration. New-photo sizing and media archive memory limits are separate implementation tasks."
+    ]
+  },
+  "migration": {
+    "algorithm": [
+      "Read without writing; verify archive envelope, byte bounds, exact source schema and existing foreign keys. Stop on malformed or unsupported input.",
+      "Dispatch sequential pure version steps on an isolated copy. No current clock, randomness, network, storage writes, schema inference, or unit guesses.",
+      "For each existing seed packet, copy every v1 property verbatim; append seedPacketDefaults. For each existing field log, copy every v1 property verbatim; append fieldLogDefaults. Do not overwrite an existing property.",
+      "Preserve all other domain records, UUIDs, timestamps, photo references/bytes, order and legacy metrics. Do not reinterpret free text or convert a v1 germinationOverride into a trial.",
+      "Validate target record shape plus all cross-record/semantic rules. Unknown values remain null or explicitly unknown; no fake parents, measurements, local dates, safety claims or evidence.",
+      "Only after the complete target domain validates, perform the separately implemented atomic IndexedDB migration or additive import. Keep the original source backup and use a single read/write transaction for all affected records.",
+      "On identical v2 input, return the original v2 records unchanged after validation; do not rerun the v1 step. On future or inconsistent schema versions, block writing.",
+      "Import identical stable IDs as no-ops; conflicting IDs reject the entire transaction. Never recompute inventory by replaying already imported adjustments."
+    ],
+    "seedPacketDefaults": {
+      "accessionCode": null,
+      "lotCode": null,
+      "sourceType": "unknown",
+      "sourceGardenId": null,
+      "sourceBedId": null,
+      "sourceFieldLogId": null,
+      "acquiredOn": null,
+      "harvestedOn": null,
+      "quantityUnit": null,
+      "quantityBasis": "unknown",
+      "quantityCountedOn": null,
+      "status": "unknown",
+      "lineage": {
+        "generation": null,
+        "parentSeedPacketIds": [],
+        "maternalPlantingIds": [],
+        "pollenParentPlantingIds": [],
+        "pollinationMethod": "unknown",
+        "evidenceTier": "unknown",
+        "notes": null
+      },
+      "storage": {
+        "locationLabel": null,
+        "sealed": null,
+        "temperatureC": null,
+        "relativeHumidityPercent": null,
+        "notes": null
+      },
+      "evidenceTier": "unknown",
+      "sources": []
+    },
+    "fieldLogDefaults": {
+      "timestampMeaning": "legacy_unspecified",
+      "observedOn": null,
+      "observedAt": null,
+      "observationTimeZone": null,
+      "eventType": "legacy_unclassified",
+      "relatedSeedPacketIds": [],
+      "weatherSnapshotIds": [],
+      "evidenceTier": "unknown",
+      "sources": [],
+      "measurements": [],
+      "germinationTrial": null,
+      "seedQuantityChange": null
+    }
+  },
+  "semanticValidation": {
+    "relationships": [
+      "Every seedPackets.speciesId resolves to an existing PlantSpecies; sourceGardenId, sourceBedId and sourceFieldLogId resolve when set; a source bed belongs to the supplied source garden if both are known.",
+      "All parentSeedPacketIds and maternal/pollenParentPlantingIds resolve to existing records. Reject self-parentage and cyclic seed-packet ancestry (including multi-hop cycles). No inferred father, hybrid, or genetic stability from incomplete or open pollination.",
+      "A fieldLog targetId resolves in the exact store identified by targetType: gardens, beds, plantings or seedPackets. Related seed packets and weather snapshots resolve; weather snapshots must belong to the target garden when determinable.",
+      "GerminationTrial.seedPacketId or seedQuantityChange.seedPacketId must resolve and must equal targetId when targetType is seed_packet, otherwise appear in relatedSeedPacketIds.",
+      "Each photoIds reference resolves to metadata owned by the log. Full-media verification additionally requires matching bytes, size and SHA-256. Keep referenced records from destructive deletion; archive/status transitions are preferred."
+    ],
+    "timeAndMeasurements": [
+      "Date-time strings include timezone offsets; date-only records are YYYY-MM-DD. Validate IANA timezone strings when supplied. Do not fabricate an observedAt from a day-only date.",
+      "New timestamp is a real recorded or event time with timestampMeaning declared; legacy timestampMeaning remains legacy_unspecified. If observedAt and observedOn are both supplied and timezone is known, local calendar date must match.",
+      "updatedAt must not precede createdAt for new or edited records. A valid legacy record with anomalous chronology is preserved and reported, not silently rewritten.",
+      "All numbers are finite. Non-null measured/estimated/reported values require a unit; unavailable values are null, never zero. Do not confuse a regionally modeled estimate with a garden instrument measurement.",
+      "Seed quantity is a snapshot; counted seeds are nonnegative integers, weighed mass uses g. Unknown unit from v1 remains null. Never treat an estimate as an exact count.",
+      "For a new inventory adjustment, apply the signed delta once in the same transaction that writes its log; units must match the packet quantity unit, known stock cannot go negative, and a recount may record zero delta. When the old stock/unit is unknown, require an explicit baseline, not arithmetic on null.",
+      "GerminationTrial.assessments sorted by assessedOn with unique dates; dates cannot precede startDate or follow finalizedOn; cumulative count is nondecreasing and at most seedsStarted. A completed trial requires a final assessment; finalization cannot precede startDate. Temperature min cannot exceed max. Germination and field emergence are labeled separately; mortality is a separate event.",
+      "Derived germination or emergence rate = 100 × cumulative observed count / seedsStarted; no assessment means null. Preserve denominator and raw counts. Do not overwrite germinationOverride or species-level estimates from a single trial."
+    ],
+    "epistemicRules": [
+      "Evidence tier describes provenance, not an automatic certainty score. Use unknown unless an evidence classification is justified; sources are record IDs or traceable citations/URLs when available.",
+      "Field observations establish what was observed, not inheritance, cultivar identity, cause of injury or safety to goats. Treat unverified folklore as unverified.",
+      "The PlantSpecies goat_safety/evidence tier additions are deliberately a separate schema change; neither of these two records can imply a species is safe to feed."
+    ]
+  },
+  "exports": {
+    "json": "Full lossless versioned JSON is the canonical backup. Data-only media handling needs an explicit archive contract before shipping.",
+    "csv": {
+      "format": "UTF-8, RFC 4180 style; header row; stable UUIDs; ISO dates; decimal dot; null as empty; nested structures in normalized child tables or JSON text. CSV is analysis-only, not an import/restore format. Neutralize spreadsheet formula-leading user text in CSV only; never alter canonical JSON.",
+      "seed_packets.csv": [
+        "id",
+        "speciesId",
+        "accessionCode",
+        "cultivar",
+        "vendor",
+        "lotCode",
+        "packYear",
+        "sourceType",
+        "sourceGardenId",
+        "sourceBedId",
+        "sourceFieldLogId",
+        "acquiredOn",
+        "harvestedOn",
+        "estimatedQuantity",
+        "quantityUnit",
+        "quantityBasis",
+        "quantityCountedOn",
+        "status",
+        "germinationOverride",
+        "lineage.generation",
+        "lineage.pollinationMethod",
+        "lineage.parentSeedPacketIds",
+        "lineage.maternalPlantingIds",
+        "lineage.pollenParentPlantingIds",
+        "lineage.evidenceTier",
+        "lineage.notes",
+        "storage.locationLabel",
+        "storage.sealed",
+        "storage.temperatureC",
+        "storage.relativeHumidityPercent",
+        "storage.notes",
+        "evidenceTier",
+        "sources",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ],
+      "field_logs.csv": [
+        "id",
+        "timestamp",
+        "timestampMeaning",
+        "observedOn",
+        "observedAt",
+        "observationTimeZone",
+        "targetType",
+        "targetId",
+        "eventType",
+        "event",
+        "relatedSeedPacketIds",
+        "weatherSnapshotIds",
+        "evidenceTier",
+        "sources",
+        "notes",
+        "transcript",
+        "photoIds",
+        "metrics",
+        "seedQuantityChange",
+        "createdAt",
+        "updatedAt"
+      ],
+      "field_log_measurements.csv": [
+        "fieldLogId",
+        "measurementIndex",
+        "metricKey",
+        "value",
+        "unit",
+        "valueStatus",
+        "method",
+        "evidenceTier",
+        "sampleSize",
+        "sources",
+        "notes"
+      ],
+      "germination_trials.csv": [
+        "fieldLogId",
+        "seedPacketId",
+        "replicateCode",
+        "assessmentKind",
+        "startDate",
+        "seedsStarted",
+        "criterion",
+        "medium",
+        "temperatureMinC",
+        "temperatureMaxC",
+        "conditionsNotes",
+        "status",
+        "finalizedOn"
+      ],
+      "germination_assessments.csv": [
+        "fieldLogId",
+        "seedPacketId",
+        "assessmentIndex",
+        "assessedOn",
+        "germinatedCount",
+        "seedsStarted",
+        "derivedPercent",
+        "notes"
+      ]
+    }
+  },
+  "nonGoals": [
+    "No runtime schema changes in this documentation checkpoint.",
+    "No automatic genome or cultivar claims.",
+    "No invented NASA readings, goat safety claims or dates.",
+    "No automatic seed viability predictions.",
+    "No Replit agent, database writes, new production storage engine, migration execution against user data, or deployment."
+  ]
+}

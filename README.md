@@ -30,6 +30,8 @@ Older Replit-origin data does not automatically transfer to this origin. Export 
 
 See [GitHub planner port verification](docs/GARDEN_PLANNER_GITHUB_PORT_2026-12-25.md) for the test record and limitations.
 
+See the [proposed seed library, field logs and unified journal schema contract](docs/schemas/README.md) for the next phase. These contracts are documentation only; the running planner still uses Phase 1 storage and archives.
+
 ## Checks and tests
 
 ```sh

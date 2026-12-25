@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morgan:garden:field-log:2",
+  "title": "Morgan Garden Planner FieldLog — domain schema v2",
+  "description": "A dated observation or event associated with a garden, bed, planting or seed packet. A legacy free-text event and untyped metrics are preserved verbatim, never silently reclassified as measurements.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "timestamp": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "targetType": {
+      "enum": [
+        "garden",
+        "bed",
+        "planting",
+        "seed_packet"
+      ]
+    },
+    "targetId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "event": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 10000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 10000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "photoIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "maxItems": 100
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "timestampMeaning": {
+      "enum": [
+        "legacy_unspecified",
+        "recorded_at",
+        "event_at"
+      ]
+    },
+    "observedOn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observationTimeZone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eventType": {
+      "enum": [
+        "observation",
+        "seed_acquisition",
+        "seed_collection",
+        "seed_storage",
+        "seed_inventory_adjustment",
+        "sowing",
+        "germination_trial",
+        "emergence",
+        "transplanting",
+        "flowering",
+        "harvest",
+        "mortality",
+        "soil_measurement",
+        "watering",
+        "pruning",
+        "weather_observation",
+        "animal_interaction",
+        "other",
+        "legacy_unclassified"
+      ]
+    },
+    "relatedSeedPacketIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "weatherSnapshotIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "evidenceTier": {
+      "$ref": "#/$defs/evidenceTier"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 100
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      },
+      "maxItems": 250
+    },
+    "germinationTrial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/germinationTrial"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seedQuantityChange": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/seedQuantityChange"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "timestamp",
+    "targetType",
+    "targetId",
+    "event",
+    "notes",
+    "transcript",
+    "photoIds",
+    "metrics",
+    "createdAt",
+    "updatedAt",
+    "timestampMeaning",
+    "observedOn",
+    "observedAt",
+    "observationTimeZone",
+    "eventType",
+    "relatedSeedPacketIds",
+    "weatherSnapshotIds",
+    "evidenceTier",
+    "sources",
+    "measurements",
+    "germinationTrial",
+    "seedQuantityChange"
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceTier": {
+      "enum": [
+        "unknown",
+        "extension_verified",
+        "botanical_literature",
+        "field_observation",
+        "folklore_unverified"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidenceTier": {
+          "$ref": "#/$defs/evidenceTier"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accessedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "evidenceTier",
+        "title",
+        "sourceUrl",
+        "citation",
+        "accessedAt",
+        "notes"
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metricKey": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,79}$"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "count",
+            "percent",
+            "ratio",
+            "degC",
+            "mm",
+            "cm",
+            "m",
+            "g",
+            "kg",
+            "m_per_s",
+            "kPa",
+            "h",
+            "days",
+            "W_per_m2",
+            "MJ_per_m2_day",
+            "kWh_per_m2_day",
+            "pH",
+            "dimensionless",
+            null
+          ]
+        },
+        "valueStatus": {
+          "enum": [
+            "measured",
+            "estimated",
+            "reported",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceTier": {
+          "$ref": "#/$defs/evidenceTier"
+        },
+        "sampleSize": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 20
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "metricKey",
+        "value",
+        "unit",
+        "valueStatus",
+        "method",
+        "evidenceTier",
+        "sampleSize",
+        "sources",
+        "notes"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "valueStatus"
+            ],
+            "properties": {
+              "valueStatus": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "percent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "ratio"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "pH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 14
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assessedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "germinatedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assessedOn",
+        "germinatedCount",
+        "notes"
+      ]
+    },
+    "germinationTrial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seedPacketId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "replicateCode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessmentKind": {
+          "enum": [
+            "germination",
+            "emergence"
+          ]
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "seedsStarted": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "criterion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "medium": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperatureMinC": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -273.15
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperatureMaxC": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -273.15
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conditionsNotes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "maxItems": 366,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "in_progress",
+            "completed",
+            "abandoned"
+          ]
+        },
+        "finalizedOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seedPacketId",
+        "replicateCode",
+        "assessmentKind",
+        "startDate",
+        "seedsStarted",
+        "criterion",
+        "medium",
+        "temperatureMinC",
+        "temperatureMaxC",
+        "conditionsNotes",
+        "assessments",
+        "status",
+        "finalizedOn"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finalizedOn": {
+                "$ref": "#/$defs/date"
+              },
+              "assessments": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "in_progress"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finalizedOn": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "abandoned"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finalizedOn": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "seedQuantityChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seedPacketId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "delta": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "seeds",
+            "g",
+            "packets"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "acquired",
+            "harvested",
+            "sown",
+            "discarded",
+            "shared",
+            "recount",
+            "other"
+          ]
+        },
+        "quantityBasis": {
+          "enum": [
+            "estimated",
+            "counted",
+            "weighed"
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seedPacketId",
+        "delta",
+        "unit",
+        "reason",
+        "quantityBasis",
+        "notes"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "unit",
+              "quantityBasis"
+            ],
+            "properties": {
+              "unit": {
+                "const": "seeds"
+              },
+              "quantityBasis": {
+                "const": "counted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "delta": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "eventType"
+        ],
+        "properties": {
+          "eventType": {
+            "const": "germination_trial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "germinationTrial": {
+            "$ref": "#/$defs/germinationTrial"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "germinationTrial": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "eventType"
+        ],
+        "properties": {
+          "eventType": {
+            "const": "seed_inventory_adjustment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "seedQuantityChange": {
+            "$ref": "#/$defs/seedQuantityChange"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "seedQuantityChange": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

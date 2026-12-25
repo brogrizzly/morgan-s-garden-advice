@@ -1,0 +1,201 @@
+{
+  "description": "Synthetic examples and v1→v2 regression fixtures. No real personal, NASA or experimental measurements.",
+  "legacy": {
+    "seedPacket": {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "speciesId": "10000000-0000-4000-8000-000000000002",
+      "cultivar": null,
+      "vendor": null,
+      "packYear": null,
+      "estimatedQuantity": 12.5,
+      "germinationOverride": 75,
+      "notes": "SYNTHETIC fixture, quantity unit not recorded.",
+      "createdAt": "2026-01-01T12:00:00-08:00",
+      "updatedAt": "2026-01-01T12:00:00-08:00"
+    },
+    "fieldLog": {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "timestamp": "2026-01-01T12:00:00-08:00",
+      "targetType": "garden",
+      "targetId": "10000000-0000-4000-8000-000000000003",
+      "event": "Seed observation",
+      "notes": "SYNTHETIC legacy fixture, no observation time verified.",
+      "transcript": null,
+      "photoIds": [],
+      "metrics": {
+        "temperature": null,
+        "blooming": true
+      },
+      "createdAt": "2026-01-01T12:00:00-08:00",
+      "updatedAt": "2026-01-01T12:00:00-08:00"
+    }
+  },
+  "expectedMigration": {
+    "seedPacket": {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "speciesId": "10000000-0000-4000-8000-000000000002",
+      "cultivar": null,
+      "vendor": null,
+      "packYear": null,
+      "estimatedQuantity": 12.5,
+      "germinationOverride": 75,
+      "notes": "SYNTHETIC fixture, quantity unit not recorded.",
+      "createdAt": "2026-01-01T12:00:00-08:00",
+      "updatedAt": "2026-01-01T12:00:00-08:00",
+      "accessionCode": null,
+      "lotCode": null,
+      "sourceType": "unknown",
+      "sourceGardenId": null,
+      "sourceBedId": null,
+      "sourceFieldLogId": null,
+      "acquiredOn": null,
+      "harvestedOn": null,
+      "quantityUnit": null,
+      "quantityBasis": "unknown",
+      "quantityCountedOn": null,
+      "status": "unknown",
+      "lineage": {
+        "generation": null,
+        "parentSeedPacketIds": [],
+        "maternalPlantingIds": [],
+        "pollenParentPlantingIds": [],
+        "pollinationMethod": "unknown",
+        "evidenceTier": "unknown",
+        "notes": null
+      },
+      "storage": {
+        "locationLabel": null,
+        "sealed": null,
+        "temperatureC": null,
+        "relativeHumidityPercent": null,
+        "notes": null
+      },
+      "evidenceTier": "unknown",
+      "sources": []
+    },
+    "fieldLog": {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "timestamp": "2026-01-01T12:00:00-08:00",
+      "targetType": "garden",
+      "targetId": "10000000-0000-4000-8000-000000000003",
+      "event": "Seed observation",
+      "notes": "SYNTHETIC legacy fixture, no observation time verified.",
+      "transcript": null,
+      "photoIds": [],
+      "metrics": {
+        "temperature": null,
+        "blooming": true
+      },
+      "createdAt": "2026-01-01T12:00:00-08:00",
+      "updatedAt": "2026-01-01T12:00:00-08:00",
+      "timestampMeaning": "legacy_unspecified",
+      "observedOn": null,
+      "observedAt": null,
+      "observationTimeZone": null,
+      "eventType": "legacy_unclassified",
+      "relatedSeedPacketIds": [],
+      "weatherSnapshotIds": [],
+      "evidenceTier": "unknown",
+      "sources": [],
+      "measurements": [],
+      "germinationTrial": null,
+      "seedQuantityChange": null
+    }
+  },
+  "syntheticExample": {
+    "seedPacket": {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "speciesId": "10000000-0000-4000-8000-000000000002",
+      "cultivar": null,
+      "vendor": null,
+      "packYear": null,
+      "estimatedQuantity": 40,
+      "germinationOverride": null,
+      "notes": "SYNTHETIC test packet; not actual Morgan garden evidence.",
+      "createdAt": "2026-01-01T12:00:00-08:00",
+      "updatedAt": "2026-01-01T12:00:00-08:00",
+      "accessionCode": "DEMO-CAL-001",
+      "lotCode": null,
+      "sourceType": "garden_harvest",
+      "sourceGardenId": "10000000-0000-4000-8000-000000000003",
+      "sourceBedId": null,
+      "sourceFieldLogId": null,
+      "acquiredOn": null,
+      "harvestedOn": null,
+      "quantityUnit": "seeds",
+      "quantityBasis": "counted",
+      "quantityCountedOn": "2026-01-01",
+      "status": "active",
+      "lineage": {
+        "generation": null,
+        "parentSeedPacketIds": [],
+        "maternalPlantingIds": [],
+        "pollenParentPlantingIds": [],
+        "pollinationMethod": "open",
+        "evidenceTier": "field_observation",
+        "notes": null
+      },
+      "storage": {
+        "locationLabel": null,
+        "sealed": null,
+        "temperatureC": null,
+        "relativeHumidityPercent": null,
+        "notes": null
+      },
+      "evidenceTier": "field_observation",
+      "sources": []
+    },
+    "fieldLog": {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "timestamp": "2026-01-14T12:00:00-08:00",
+      "targetType": "seed_packet",
+      "targetId": "10000000-0000-4000-8000-000000000001",
+      "event": null,
+      "notes": "SYNTHETIC example only; not a real experiment.",
+      "transcript": null,
+      "photoIds": [],
+      "metrics": {},
+      "createdAt": "2026-01-14T12:00:00-08:00",
+      "updatedAt": "2026-01-14T12:00:00-08:00",
+      "timestampMeaning": "recorded_at",
+      "observedOn": "2026-01-14",
+      "observedAt": null,
+      "observationTimeZone": "America/Los_Angeles",
+      "eventType": "germination_trial",
+      "relatedSeedPacketIds": [
+        "10000000-0000-4000-8000-000000000001"
+      ],
+      "weatherSnapshotIds": [],
+      "evidenceTier": "field_observation",
+      "sources": [],
+      "measurements": [],
+      "germinationTrial": {
+        "seedPacketId": "10000000-0000-4000-8000-000000000001",
+        "replicateCode": "DEMO-1",
+        "assessmentKind": "germination",
+        "startDate": "2026-01-01",
+        "seedsStarted": 20,
+        "criterion": "Visible radicle emergence",
+        "medium": "Paper towel",
+        "temperatureMinC": null,
+        "temperatureMaxC": null,
+        "conditionsNotes": "Not measured in fixture.",
+        "assessments": [
+          {
+            "assessedOn": "2026-01-07",
+            "germinatedCount": 7,
+            "notes": null
+          },
+          {
+            "assessedOn": "2026-01-14",
+            "germinatedCount": 15,
+            "notes": null
+          }
+        ],
+        "status": "completed",
+        "finalizedOn": "2026-01-14"
+      },
+      "seedQuantityChange": null
+    }
+  }
+}
