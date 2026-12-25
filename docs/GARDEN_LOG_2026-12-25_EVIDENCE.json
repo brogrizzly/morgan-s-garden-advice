@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "timezone": "America/Los_Angeles",
+  "region": "Coos Bay, Oregon",
+  "source": "User-supplied garden photographs and field conversation",
+  "photo_filenames": [
+    "IMG_1334.jpeg",
+    "IMG_1335.jpeg",
+    "IMG_1336.jpeg",
+    "IMG_1337.jpeg",
+    "IMG_1338.jpeg",
+    "IMG_1339.jpeg",
+    "IMG_1340.jpeg"
+  ],
+  "observations": {
+    "outdoor_calendula_flowering": true,
+    "developing_buds": true,
+    "living_foliage": true,
+    "wet_ground": true,
+    "standing_water": "apparent",
+    "winter_survival_through_season": null,
+    "cold_soil_germination": null,
+    "genetic_hardiness_proven": false
+  },
+  "accession": {
+    "proposed_id": "MSC-CAL-2026-1225",
+    "name": "Pacific Christmas Calendula",
+    "species": "Calendula officinalis",
+    "parentage": "unverified"
+  },
+  "nasa_power": {
+    "status": "pending",
+    "latitude": 43.35,
+    "longitude": -124.28,
+    "location_basis": "regional point consistent with October 17 record; not garden coordinates",
+    "requested_parameters": [
+      "T2M",
+      "T2M_MIN",
+      "T2M_MAX",
+      "T2MDEW",
+      "TS",
+      "RH2M",
+      "PRECTOTCORR",
+      "WS2M",
+      "WS10M",
+      "PS",
+      "ALLSKY_SFC_SW_DWN",
+      "CLRSKY_SFC_SW_DWN",
+      "ALLSKY_SFC_LW_DWN",
+      "GWETTOP",
+      "GWETROOT",
+      "GWETPROF"
+    ],
+    "values": null,
+    "retrieved_at": null
+  },
+  "constraints": {
+    "animal_safety": true,
+    "no_fabricated_measurements": true,
+    "private_photo_originals": true
+  }
+}

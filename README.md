@@ -49,6 +49,10 @@ To use an existing Chromium installation, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PA
 
 ## Garden logs and research
 
+- [Garden Log — 25 December 2026: Christmas Calendulas](docs/GARDEN_LOG_2026-12-25_CHRISTMAS_CALENDULAS.md): outdoor winter flowering, photo evidence index, selection trial and pending NASA POWER data.
+- [December 25 machine-readable evidence](docs/GARDEN_LOG_2026-12-25_EVIDENCE.json): observations and explicit missing-data state.
+- [GitHub-first garden planner checkpoint](docs/GARDEN_PLANNER_GITHUB_CHECKPOINT_2026-12-25.md): static, offline-first continuation without Replit Agent credits.
+
 - [Garden Log — 17 October 2026: Late Bloomers](docs/GARDEN_LOG_2026-10-17_LATE_BLOOMERS.md): calendulas, cosmos, sunflowers, nasturtiums, original photographs, and dated NASA POWER/lunar data.
 - [Garden Log — 30 August 2026](docs/GARDEN_LOG_2026-08-30_CHICKS_SEEDS_SOUNDTRACK.md): chicks, garden observations, calendula seed, and the cleaning soundtrack.
 - [Weather Is What the Garden Has to Solve](docs/WEATHER_BIOLOGY_MATH_WHITEPAPER.md): biological and mathematical methods for translating weather evidence into garden advice, with Works Cited.
