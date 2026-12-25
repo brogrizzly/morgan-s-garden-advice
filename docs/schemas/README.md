@@ -2,6 +2,8 @@
 
 Design checkpoint, December 25, 2026. This documents the next schema contract for the existing Phase 1 planner. It does **not** change runtime Zod schemas, IndexedDB version, the archive exporter/importer, the current UI, or existing data. The current implementation remains domain/archives v1 until migration, semantic checks, storage, export and physical-device tests are implemented.
 
+See the [all-season product roadmap](../garden-planner-all-season-roadmap.md) for the proposed Phase 2–4 sequence and temporal planning contract. It is not a runtime schema change.
+
 ## Normative draft files
 
 | File | Purpose |
